@@ -1,0 +1,170 @@
+{
+  "dataset": "Oxford-IIIT Pet Dataset",
+  "citation": "Parkhi, R., Vedaldi, A., Zisserman, A., Jawahar, C.V. (2012). Cars, Cats and Dogs. CVPR 2012.",
+  "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+  "source": "https://www.robots.ox.ac.uk/~vgg/data/pets/",
+  "images": [
+    {
+      "file": "Abyssinian_24.webp",
+      "species": "cat",
+      "breed": "Abyssinian",
+      "source_image": "images/Abyssinian_24.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "d9fc6a8b1439c7c9a506252300fbd5d3b5ba64e88427de0c6c811889be8e6526",
+      "bytes": 23148
+    },
+    {
+      "file": "Bengal_5.webp",
+      "species": "cat",
+      "breed": "Bengal",
+      "source_image": "images/Bengal_5.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "64ecb22aaed8a734152ba46401cb11fc7da2ff1999d59930d50b7c3f4d9ebc3b",
+      "bytes": 11272
+    },
+    {
+      "file": "Birman_14.webp",
+      "species": "cat",
+      "breed": "Birman",
+      "source_image": "images/Birman_14.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "3dff178700e016579d9970429e7c96233b309e00c3b0b937dc2a275b236ff653",
+      "bytes": 9824
+    },
+    {
+      "file": "Bombay_140.webp",
+      "species": "cat",
+      "breed": "Bombay",
+      "source_image": "images/Bombay_140.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "e30bc6ff15a52af47c617f18c07efa6d99f2f1d01b001bd733766eb05065fbaa",
+      "bytes": 68048
+    },
+    {
+      "file": "British_Shorthair_200.webp",
+      "species": "cat",
+      "breed": "British Shorthair",
+      "source_image": "images/British_Shorthair_200.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "b944476288af0ceb153c5b33d71435bf2fce669094451304a91af3eaa864b532",
+      "bytes": 16568
+    },
+    {
+      "file": "Egyptian_Mau_4.webp",
+      "species": "cat",
+      "breed": "Egyptian Mau",
+      "source_image": "images/Egyptian_Mau_4.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "7cf700707569b55b6bcaa937c0989c77d7cf96fb49ff8c21c8f718f58710f10a",
+      "bytes": 6078
+    },
+    {
+      "file": "Persian_52.webp",
+      "species": "cat",
+      "breed": "Persian",
+      "source_image": "images/Persian_52.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "28936dae5276df782708a30babb9d2f09edc291efb17c720c4bafa702a6d9a75",
+      "bytes": 24178
+    },
+    {
+      "file": "Ragdoll_106.webp",
+      "species": "cat",
+      "breed": "Ragdoll",
+      "source_image": "images/Ragdoll_106.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "81772dd3c58fa1443c14845ffcd485de1ad5e38acd5c8ad9a8ca4248e4ef91e3",
+      "bytes": 15322
+    },
+    {
+      "file": "Russian_Blue_140.webp",
+      "species": "cat",
+      "breed": "Russian Blue",
+      "source_image": "images/Russian_Blue_140.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "b30996778ee2f11aa9870b843ca4fde69f47c39f2c0ee5d160d2c3dd62adf21c",
+      "bytes": 27154
+    },
+    {
+      "file": "Siamese_51.webp",
+      "species": "cat",
+      "breed": "Siamese",
+      "source_image": "images/Siamese_51.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "4ef5af5d99d4a6696af939ff286601d712c07a0a8412a2bb842b0b480814648b",
+      "bytes": 32442
+    },
+    {
+      "file": "Sphynx_31.webp",
+      "species": "cat",
+      "breed": "Sphynx",
+      "source_image": "images/Sphynx_31.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "49e751d033c384845d21b6a7b6d0fc24de34492ffaaeff526d0c8bb3b13bf51a",
+      "bytes": 15542
+    },
+    {
+      "file": "beagle_109.webp",
+      "species": "dog",
+      "breed": "Beagle",
+      "source_image": "images/beagle_109.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "7b696eb3856fd3b1756ee6c69bd263a06f251a3837ea87bccff4d720312de328",
+      "bytes": 8382
+    },
+    {
+      "file": "pug_20.webp",
+      "species": "dog",
+      "breed": "Pug",
+      "source_image": "images/pug_20.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "256cf32bafe0f83e5830e36554c193e1a7c2d8e8fea994f547a0dcd4cb28008a",
+      "bytes": 34228
+    },
+    {
+      "file": "saint_bernard_42.webp",
+      "species": "dog",
+      "breed": "Saint Bernard",
+      "source_image": "images/saint_bernard_42.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "97ad6af203efb4a58e4aecf6e1dc8e7fdb079794f9d954718dd0b5329b571542",
+      "bytes": 12746
+    },
+    {
+      "file": "shiba_inu_140.webp",
+      "species": "dog",
+      "breed": "Shiba Inu",
+      "source_image": "images/shiba_inu_140.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "66c8cbe703faa438891b158685b342ad7575da45770d8eaf575a75dab8400a84",
+      "bytes": 8318
+    },
+    {
+      "file": "yorkshire_terrier_10.webp",
+      "species": "dog",
+      "breed": "Yorkshire Terrier",
+      "source_image": "images/yorkshire_terrier_10.jpg",
+      "attribution": "Parkhi et al., 2012 — Oxford-IIIT Pet Dataset, CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "1cc08dd8da70b20e600481576352bf07fa95a32fe9600c92e4a0ef4c5571427b",
+      "bytes": 14284
+    }
+  ],
+  "note": "16 optimized samples (11 cats + 5 dogs) resized to max 800px WebP. No PetFinder imagery — Oxford-IIIT only."
+}

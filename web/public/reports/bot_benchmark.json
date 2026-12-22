@@ -1,0 +1,26 @@
+{
+  "label": "[S] synthetic bot benchmark \u2014 cross-generator transfer",
+  "disclaimer": "Benchmarks de tr\u00e1fico sint\u00e9tico calibrado; no miden fraude real.",
+  "n_train_events": 12229,
+  "n_test_events": 15990,
+  "train_bot_frac": 0.5664,
+  "test_bot_frac": 0.4742,
+  "baseline_wallet_count": {
+    "auroc": 0.496,
+    "pr_auc": 0.4653,
+    "tpr_at_fpr_1pct": 0.0,
+    "tpr_at_fpr_5pct": 0.0
+  },
+  "isolation_forest": {
+    "auroc": 0.4046,
+    "pr_auc": 0.39,
+    "tpr_at_fpr_1pct": 0.0001,
+    "tpr_at_fpr_5pct": 0.0009
+  },
+  "gbdt_cross_family": {
+    "auroc": 0.9561,
+    "pr_auc": 0.957,
+    "tpr_at_fpr_1pct": 0.6226,
+    "tpr_at_fpr_5pct": 0.8057
+  }
+}

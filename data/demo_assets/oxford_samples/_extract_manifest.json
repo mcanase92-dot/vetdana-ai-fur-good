@@ -1,0 +1,149 @@
+{
+  "files": [
+    {
+      "file": "Bengal_5.webp",
+      "species": "cat",
+      "breed": "Bengal",
+      "source_member": "images/Bengal_5.jpg",
+      "width": 327,
+      "height": 327,
+      "bytes": 11272
+    },
+    {
+      "file": "Sphynx_31.webp",
+      "species": "cat",
+      "breed": "Sphynx",
+      "source_member": "images/Sphynx_31.jpg",
+      "width": 318,
+      "height": 318,
+      "bytes": 15542
+    },
+    {
+      "file": "Persian_52.webp",
+      "species": "cat",
+      "breed": "Persian",
+      "source_member": "images/Persian_52.jpg",
+      "width": 318,
+      "height": 318,
+      "bytes": 24178
+    },
+    {
+      "file": "Ragdoll_106.webp",
+      "species": "cat",
+      "breed": "Ragdoll",
+      "source_member": "images/Ragdoll_106.jpg",
+      "width": 409,
+      "height": 409,
+      "bytes": 15322
+    },
+    {
+      "file": "Bombay_140.webp",
+      "species": "cat",
+      "breed": "Bombay",
+      "source_member": "images/Bombay_140.jpg",
+      "width": 800,
+      "height": 800,
+      "bytes": 68048
+    },
+    {
+      "file": "Abyssinian_24.webp",
+      "species": "cat",
+      "breed": "Abyssinian",
+      "source_member": "images/Abyssinian_24.jpg",
+      "width": 540,
+      "height": 540,
+      "bytes": 23148
+    },
+    {
+      "file": "Siamese_51.webp",
+      "species": "cat",
+      "breed": "Siamese",
+      "source_member": "images/Siamese_51.jpg",
+      "width": 417,
+      "height": 417,
+      "bytes": 32442
+    },
+    {
+      "file": "Russian_Blue_140.webp",
+      "species": "cat",
+      "breed": "Russian Blue",
+      "source_member": "images/Russian_Blue_140.jpg",
+      "width": 299,
+      "height": 299,
+      "bytes": 27154
+    },
+    {
+      "file": "Birman_14.webp",
+      "species": "cat",
+      "breed": "Birman",
+      "source_member": "images/Birman_14.jpg",
+      "width": 337,
+      "height": 337,
+      "bytes": 9824
+    },
+    {
+      "file": "British_Shorthair_200.webp",
+      "species": "cat",
+      "breed": "British Shorthair",
+      "source_member": "images/British_Shorthair_200.jpg",
+      "width": 298,
+      "height": 298,
+      "bytes": 16568
+    },
+    {
+      "file": "Egyptian_Mau_4.webp",
+      "species": "cat",
+      "breed": "Egyptian Mau",
+      "source_member": "images/Egyptian_Mau_4.jpg",
+      "width": 195,
+      "height": 195,
+      "bytes": 6078
+    },
+    {
+      "file": "beagle_109.webp",
+      "species": "dog",
+      "breed": "Beagle",
+      "source_member": "images/beagle_109.jpg",
+      "width": 296,
+      "height": 296,
+      "bytes": 8382
+    },
+    {
+      "file": "pug_20.webp",
+      "species": "dog",
+      "breed": "Pug",
+      "source_member": "images/pug_20.jpg",
+      "width": 318,
+      "height": 318,
+      "bytes": 34228
+    },
+    {
+      "file": "shiba_inu_140.webp",
+      "species": "dog",
+      "breed": "Shiba Inu",
+      "source_member": "images/shiba_inu_140.jpg",
+      "width": 355,
+      "height": 355,
+      "bytes": 8318
+    },
+    {
+      "file": "saint_bernard_42.webp",
+      "species": "dog",
+      "breed": "Saint Bernard",
+      "source_member": "images/saint_bernard_42.jpg",
+      "width": 333,
+      "height": 333,
+      "bytes": 12746
+    },
+    {
+      "file": "yorkshire_terrier_10.webp",
+      "species": "dog",
+      "breed": "Yorkshire Terrier",
+      "source_member": "images/yorkshire_terrier_10.jpg",
+      "width": 283,
+      "height": 283,
+      "bytes": 14284
+    }
+  ],
+  "total_bytes": 327534
+}

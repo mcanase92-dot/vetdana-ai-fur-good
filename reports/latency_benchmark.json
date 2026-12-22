@@ -1,0 +1,35 @@
+{
+  "schema_version": "vetdana-latency-benchmark-v2.2",
+  "eval_tag": "REAL",
+  "generated_at_utc": "2026-12-22T19:51:17Z",
+  "artifact_file": "web_engine/artifacts/risk_model_v2_real.json",
+  "artifact_sha256": "f8679053a57d35df994a5528bd927e61c83adc71527705b74c6cdbb7107144dd",
+  "artifact_kb": 302.1,
+  "n_trees": 260,
+  "n_features": 28,
+  "input_source": "reports/parity/deployed_treeshap_evidence.json (25 real unseen holdout pets)",
+  "os": "Windows-11-10.0.26300-SP0",
+  "node_version": "v24.13.1",
+  "cpu_model": "AMD Ryzen AI 9 365 w/ Radeon 880M              ",
+  "cpu_cores": 20,
+  "warmup_iterations": 50,
+  "measured_iterations": 1000,
+  "full_predict_with_exact_treeshap": {
+    "mean_ms": 0.5812,
+    "median_ms": 0.5017,
+    "p95_ms": 1.0363,
+    "p99_ms": 1.5157,
+    "std_ms": 0.197,
+    "min_ms": 0.4186,
+    "max_ms": 1.6264
+  },
+  "score_only_no_shap": {
+    "mean_ms": 0.0089,
+    "median_ms": 0.0064,
+    "p95_ms": 0.0269,
+    "p99_ms": 0.0394,
+    "std_ms": 0.0068,
+    "min_ms": 0.0053,
+    "max_ms": 0.069
+  }
+}

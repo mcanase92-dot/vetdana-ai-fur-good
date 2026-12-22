@@ -1,0 +1,138 @@
+[
+  {
+    "file": "Abyssinian_24.rgb.png",
+    "sha256_rgb_png": "6e381e554e23c86deb835c6cf9dfd5f358314841cbac34890ab972e268d5fd8b",
+    "width": 540,
+    "height": 540,
+    "phash": "58b2b7751f50c49d",
+    "dhash": "f3f6b5f7e7872766"
+  },
+  {
+    "file": "beagle_109.rgb.png",
+    "sha256_rgb_png": "99eb69ff8c37b54ece91be9cf03f37bd51490d627aeef1fa6e1c866f6b095187",
+    "width": 296,
+    "height": 296,
+    "phash": "086b96ef66d079b3",
+    "dhash": "4ee6b6b66c6460f0"
+  },
+  {
+    "file": "Bengal_5.rgb.png",
+    "sha256_rgb_png": "cdd0746a60fb3f3a649ac555a25c23780b4d7e21fa0ac6f982588b6d10088417",
+    "width": 327,
+    "height": 327,
+    "phash": "6c3d921b327dc6ed",
+    "dhash": "f3ae6f2c0e8e2fc1"
+  },
+  {
+    "file": "Birman_14.rgb.png",
+    "sha256_rgb_png": "8be2d48cdd62afc1a46070c573ac85dcfe51fbd891ea3f94bbf980249194e8c2",
+    "width": 337,
+    "height": 337,
+    "phash": "6d5d95e053223621",
+    "dhash": "a66c6e0e0e0c9cc9"
+  },
+  {
+    "file": "Bombay_140.rgb.png",
+    "sha256_rgb_png": "44165514b983dd40b93338d50d563f6d36a326fd7abe0d9dd4130507e0e772df",
+    "width": 800,
+    "height": 800,
+    "phash": "57c7a0393011a471",
+    "dhash": "190fc7872fe7671e"
+  },
+  {
+    "file": "British_Shorthair_200.rgb.png",
+    "sha256_rgb_png": "a48eeaf29cd327838ddf1de3d13e3d2cc319f83761edae812a1553005bbd3f76",
+    "width": 298,
+    "height": 298,
+    "phash": "fe70e2c068786089",
+    "dhash": "1d19312161696159"
+  },
+  {
+    "file": "Egyptian_Mau_4.rgb.png",
+    "sha256_rgb_png": "6bd620aeede9a520edad41bf188f7d9a77f6ac335c4cae90499d6e5ae898a44f",
+    "width": 195,
+    "height": 195,
+    "phash": "82703c9bc2e5beed",
+    "dhash": "fdfd9d9bd2d0cd2d"
+  },
+  {
+    "file": "Persian_52.rgb.png",
+    "sha256_rgb_png": "ce147f2684d704d89e86f5e73efce48889a7fe2ee52ae027025f3d82afa78ad9",
+    "width": 318,
+    "height": 318,
+    "phash": "d86619aa06ad92bf",
+    "dhash": "62071b09502021e3"
+  },
+  {
+    "file": "pug_20.rgb.png",
+    "sha256_rgb_png": "813ef329fcc7ffce270b23dec842eb3aed5614efa9bf50eb15e625be631b4fa9",
+    "width": 318,
+    "height": 318,
+    "phash": "d4daa66cdc462373",
+    "dhash": "c186d3c763dd4bb8"
+  },
+  {
+    "file": "Ragdoll_106.rgb.png",
+    "sha256_rgb_png": "453a7ff2bc45f69c7683c6e861971ca2f34d2530c9530f8383ec8ca18847caaf",
+    "width": 409,
+    "height": 409,
+    "phash": "31421b76c50f1fed",
+    "dhash": "dbd3c4ccbc383870"
+  },
+  {
+    "file": "Russian_Blue_140.rgb.png",
+    "sha256_rgb_png": "e9fc35457dfdb2318e215f2e69ae1eff483fc3b48ffa4a625e390303009de92e",
+    "width": 299,
+    "height": 299,
+    "phash": "11f03f2e442c58eb",
+    "dhash": "31b333a98ff3e8d1"
+  },
+  {
+    "file": "saint_bernard_42.rgb.png",
+    "sha256_rgb_png": "5b66af2b75455686d0c2944a73179907b242feafae4359f28240bbf8fd071c24",
+    "width": 333,
+    "height": 333,
+    "phash": "807e7cbc19f473b3",
+    "dhash": "34d8c8c8f0b1b190"
+  },
+  {
+    "file": "shiba_inu_140.rgb.png",
+    "sha256_rgb_png": "737719cf751f4189446db6863971f27215fd0fb82672170874daea283ec8000a",
+    "width": 355,
+    "height": 355,
+    "phash": "8f71f00f9fc1e01f",
+    "dhash": "c868a9e968c8e0c0"
+  },
+  {
+    "file": "Siamese_51.rgb.png",
+    "sha256_rgb_png": "231eb78a4c64d97a327d0c612cb13bf3cf6da315465b703ee53dabacf842e027",
+    "width": 417,
+    "height": 417,
+    "phash": "569790d191e1a571",
+    "dhash": "e3675d1b0f0f4ffe"
+  },
+  {
+    "file": "Sphynx_31.rgb.png",
+    "sha256_rgb_png": "84536059cb458b66751fdffdd1191bb7c32f008c6fe59057357ba03f880c0506",
+    "width": 318,
+    "height": 318,
+    "phash": "b41e64cdc7674b6b",
+    "dhash": "ede963e980a82808"
+  },
+  {
+    "file": "yorkshire_terrier_10.rgb.png",
+    "sha256_rgb_png": "061e1ad631612591cf09f8385cd14f9ef5b894801a489571f42e3b5d65ae25bd",
+    "width": 283,
+    "height": 283,
+    "phash": "c8916c1bac591ced",
+    "dhash": "a696878782c7970c"
+  },
+  {
+    "file": "synthetic_rgb.rgb.png",
+    "sha256_rgb_png": "e90a9fdd64d774f9bdbea44bcdb6aebd410565fb95453ff2d29f416f93448d05",
+    "width": 230,
+    "height": 300,
+    "phash": "b44fcab64ff8dedb",
+    "dhash": "3838383838383838"
+  }
+]

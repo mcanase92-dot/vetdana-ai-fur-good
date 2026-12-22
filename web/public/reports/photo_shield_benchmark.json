@@ -1,0 +1,633 @@
+{
+  "dataset": "Oxford-IIIT Pet Dataset samples (CC BY-SA 4.0)",
+  "n_samples": 16,
+  "n_positive_pairs": 112,
+  "n_negative_pairs": 120,
+  "hash": "64-bit DCT pHash (32x32 box luma, imagehash ordering)",
+  "auroc": 1.0,
+  "thresholds": {
+    "6": {
+      "precision": 1.0,
+      "recall": 0.9464285714285714,
+      "f1": 0.9724770642201834,
+      "tp": 106,
+      "fp": 0,
+      "fn": 6,
+      "tn": 120
+    },
+    "8": {
+      "precision": 1.0,
+      "recall": 0.9642857142857143,
+      "f1": 0.9818181818181818,
+      "tp": 108,
+      "fp": 0,
+      "fn": 4,
+      "tn": 120
+    },
+    "10": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 112,
+      "fp": 0,
+      "fn": 0,
+      "tn": 120
+    },
+    "12": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 112,
+      "fp": 0,
+      "fn": 0,
+      "tn": 120
+    },
+    "14": {
+      "precision": 0.9911504424778761,
+      "recall": 1.0,
+      "f1": 0.9955555555555555,
+      "tp": 112,
+      "fp": 1,
+      "fn": 0,
+      "tn": 119
+    },
+    "16": {
+      "precision": 0.9739130434782609,
+      "recall": 1.0,
+      "f1": 0.986784140969163,
+      "tp": 112,
+      "fp": 3,
+      "fn": 0,
+      "tn": 117
+    }
+  },
+  "optimal_threshold_hamming": 10,
+  "optimal_f1": 1.0,
+  "positive_hamming_min": 0,
+  "positive_hamming_max": 10,
+  "positive_hamming_mean": 1.2946428571428572,
+  "negative_hamming_min": 14,
+  "negative_hamming_mean": 23.641666666666666,
+  "positive_pairs_detail": [
+    {
+      "file": "Abyssinian_24.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Abyssinian_24.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Abyssinian_24.webp",
+      "attack": "crop_8pct",
+      "hamming": 5
+    },
+    {
+      "file": "Abyssinian_24.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Abyssinian_24.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Abyssinian_24.webp",
+      "attack": "contrast_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Abyssinian_24.webp",
+      "attack": "contrast_m15",
+      "hamming": 1
+    },
+    {
+      "file": "beagle_109.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "beagle_109.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "beagle_109.webp",
+      "attack": "crop_8pct",
+      "hamming": 6
+    },
+    {
+      "file": "beagle_109.webp",
+      "attack": "brightness_p15",
+      "hamming": 1
+    },
+    {
+      "file": "beagle_109.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "beagle_109.webp",
+      "attack": "contrast_p15",
+      "hamming": 2
+    },
+    {
+      "file": "beagle_109.webp",
+      "attack": "contrast_m15",
+      "hamming": 1
+    },
+    {
+      "file": "Bengal_5.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Bengal_5.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Bengal_5.webp",
+      "attack": "crop_8pct",
+      "hamming": 5
+    },
+    {
+      "file": "Bengal_5.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Bengal_5.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Bengal_5.webp",
+      "attack": "contrast_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Bengal_5.webp",
+      "attack": "contrast_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Birman_14.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Birman_14.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Birman_14.webp",
+      "attack": "crop_8pct",
+      "hamming": 10
+    },
+    {
+      "file": "Birman_14.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Birman_14.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Birman_14.webp",
+      "attack": "contrast_p15",
+      "hamming": 2
+    },
+    {
+      "file": "Birman_14.webp",
+      "attack": "contrast_m15",
+      "hamming": 1
+    },
+    {
+      "file": "Bombay_140.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Bombay_140.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Bombay_140.webp",
+      "attack": "crop_8pct",
+      "hamming": 6
+    },
+    {
+      "file": "Bombay_140.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Bombay_140.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Bombay_140.webp",
+      "attack": "contrast_p15",
+      "hamming": 1
+    },
+    {
+      "file": "Bombay_140.webp",
+      "attack": "contrast_m15",
+      "hamming": 1
+    },
+    {
+      "file": "British_Shorthair_200.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "British_Shorthair_200.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "British_Shorthair_200.webp",
+      "attack": "crop_8pct",
+      "hamming": 9
+    },
+    {
+      "file": "British_Shorthair_200.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "British_Shorthair_200.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "British_Shorthair_200.webp",
+      "attack": "contrast_p15",
+      "hamming": 4
+    },
+    {
+      "file": "British_Shorthair_200.webp",
+      "attack": "contrast_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Egyptian_Mau_4.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Egyptian_Mau_4.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Egyptian_Mau_4.webp",
+      "attack": "crop_8pct",
+      "hamming": 5
+    },
+    {
+      "file": "Egyptian_Mau_4.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Egyptian_Mau_4.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Egyptian_Mau_4.webp",
+      "attack": "contrast_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Egyptian_Mau_4.webp",
+      "attack": "contrast_m15",
+      "hamming": 2
+    },
+    {
+      "file": "Persian_52.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Persian_52.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Persian_52.webp",
+      "attack": "crop_8pct",
+      "hamming": 7
+    },
+    {
+      "file": "Persian_52.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Persian_52.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Persian_52.webp",
+      "attack": "contrast_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Persian_52.webp",
+      "attack": "contrast_m15",
+      "hamming": 2
+    },
+    {
+      "file": "pug_20.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "pug_20.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "pug_20.webp",
+      "attack": "crop_8pct",
+      "hamming": 6
+    },
+    {
+      "file": "pug_20.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "pug_20.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "pug_20.webp",
+      "attack": "contrast_p15",
+      "hamming": 2
+    },
+    {
+      "file": "pug_20.webp",
+      "attack": "contrast_m15",
+      "hamming": 2
+    },
+    {
+      "file": "Ragdoll_106.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Ragdoll_106.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Ragdoll_106.webp",
+      "attack": "crop_8pct",
+      "hamming": 9
+    },
+    {
+      "file": "Ragdoll_106.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Ragdoll_106.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Ragdoll_106.webp",
+      "attack": "contrast_p15",
+      "hamming": 1
+    },
+    {
+      "file": "Ragdoll_106.webp",
+      "attack": "contrast_m15",
+      "hamming": 1
+    },
+    {
+      "file": "Russian_Blue_140.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Russian_Blue_140.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Russian_Blue_140.webp",
+      "attack": "crop_8pct",
+      "hamming": 8
+    },
+    {
+      "file": "Russian_Blue_140.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Russian_Blue_140.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Russian_Blue_140.webp",
+      "attack": "contrast_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Russian_Blue_140.webp",
+      "attack": "contrast_m15",
+      "hamming": 4
+    },
+    {
+      "file": "saint_bernard_42.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "saint_bernard_42.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "saint_bernard_42.webp",
+      "attack": "crop_8pct",
+      "hamming": 5
+    },
+    {
+      "file": "saint_bernard_42.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "saint_bernard_42.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "saint_bernard_42.webp",
+      "attack": "contrast_p15",
+      "hamming": 0
+    },
+    {
+      "file": "saint_bernard_42.webp",
+      "attack": "contrast_m15",
+      "hamming": 2
+    },
+    {
+      "file": "shiba_inu_140.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "shiba_inu_140.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "shiba_inu_140.webp",
+      "attack": "crop_8pct",
+      "hamming": 6
+    },
+    {
+      "file": "shiba_inu_140.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "shiba_inu_140.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "shiba_inu_140.webp",
+      "attack": "contrast_p15",
+      "hamming": 2
+    },
+    {
+      "file": "shiba_inu_140.webp",
+      "attack": "contrast_m15",
+      "hamming": 1
+    },
+    {
+      "file": "Siamese_51.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Siamese_51.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Siamese_51.webp",
+      "attack": "crop_8pct",
+      "hamming": 10
+    },
+    {
+      "file": "Siamese_51.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Siamese_51.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Siamese_51.webp",
+      "attack": "contrast_p15",
+      "hamming": 1
+    },
+    {
+      "file": "Siamese_51.webp",
+      "attack": "contrast_m15",
+      "hamming": 1
+    },
+    {
+      "file": "Sphynx_31.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "Sphynx_31.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "Sphynx_31.webp",
+      "attack": "crop_8pct",
+      "hamming": 1
+    },
+    {
+      "file": "Sphynx_31.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "Sphynx_31.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "Sphynx_31.webp",
+      "attack": "contrast_p15",
+      "hamming": 1
+    },
+    {
+      "file": "Sphynx_31.webp",
+      "attack": "contrast_m15",
+      "hamming": 1
+    },
+    {
+      "file": "yorkshire_terrier_10.webp",
+      "attack": "jpeg_q50",
+      "hamming": 0
+    },
+    {
+      "file": "yorkshire_terrier_10.webp",
+      "attack": "resize_50pct",
+      "hamming": 0
+    },
+    {
+      "file": "yorkshire_terrier_10.webp",
+      "attack": "crop_8pct",
+      "hamming": 6
+    },
+    {
+      "file": "yorkshire_terrier_10.webp",
+      "attack": "brightness_p15",
+      "hamming": 0
+    },
+    {
+      "file": "yorkshire_terrier_10.webp",
+      "attack": "brightness_m15",
+      "hamming": 0
+    },
+    {
+      "file": "yorkshire_terrier_10.webp",
+      "attack": "contrast_p15",
+      "hamming": 2
+    },
+    {
+      "file": "yorkshire_terrier_10.webp",
+      "attack": "contrast_m15",
+      "hamming": 2
+    }
+  ]
+}

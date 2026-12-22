@@ -1,0 +1,97 @@
+{
+  "generated_at_utc": "2026-12-22T05:28:24+00:00",
+  "attribution": "Data source: Department of Statistics Malaysia",
+  "license": "CC BY 4.0",
+  "sources": {
+    "population_state": {
+      "catalogue": "https://open.dosm.gov.my/data-catalogue/population_state",
+      "csv_url": "https://storage.dosm.gov.my/population/population_state.csv",
+      "sha256_raw": "a3ac1a8831a4e66dbc0bc0d018b699b3810eaead3775fbee4c95e9eb2cc44945"
+    },
+    "hh_income_state": {
+      "catalogue": "https://open.dosm.gov.my/data-catalogue/hh_income_state",
+      "csv_url": "https://storage.dosm.gov.my/hies/hh_income_state.csv",
+      "sha256_raw": "c6e84b901820a568024c13f46c930cd6c832d4977fc5c99bfc5e955dba994130"
+    }
+  },
+  "output_sha256": "f249cd44dc13d5781e80b4608458afec2f1d934f4c2e69881f0816845de3d3d1",
+  "rows": 15,
+  "petfinder_state_id_mapping": {
+    "pending:johor": {
+      "petfinder_state_name": "Johor",
+      "normalized_key": "johor",
+      "confirmed_from_file": false
+    },
+    "pending:kedah": {
+      "petfinder_state_name": "Kedah",
+      "normalized_key": "kedah",
+      "confirmed_from_file": false
+    },
+    "pending:kelantan": {
+      "petfinder_state_name": "Kelantan",
+      "normalized_key": "kelantan",
+      "confirmed_from_file": false
+    },
+    "pending:kuala lumpur": {
+      "petfinder_state_name": "Kuala Lumpur",
+      "normalized_key": "kuala lumpur",
+      "confirmed_from_file": false
+    },
+    "pending:labuan": {
+      "petfinder_state_name": "Labuan",
+      "normalized_key": "labuan",
+      "confirmed_from_file": false
+    },
+    "pending:melaka": {
+      "petfinder_state_name": "Melaka",
+      "normalized_key": "melaka",
+      "confirmed_from_file": false
+    },
+    "pending:negeri sembilan": {
+      "petfinder_state_name": "Negeri Sembilan",
+      "normalized_key": "negeri sembilan",
+      "confirmed_from_file": false
+    },
+    "pending:pahang": {
+      "petfinder_state_name": "Pahang",
+      "normalized_key": "pahang",
+      "confirmed_from_file": false
+    },
+    "pending:perak": {
+      "petfinder_state_name": "Perak",
+      "normalized_key": "perak",
+      "confirmed_from_file": false
+    },
+    "pending:perlis": {
+      "petfinder_state_name": "Perlis",
+      "normalized_key": "perlis",
+      "confirmed_from_file": false
+    },
+    "pending:pulau pinang": {
+      "petfinder_state_name": "Pulau Pinang",
+      "normalized_key": "pulau pinang",
+      "confirmed_from_file": false
+    },
+    "pending:sabah": {
+      "petfinder_state_name": "Sabah",
+      "normalized_key": "sabah",
+      "confirmed_from_file": false
+    },
+    "pending:sarawak": {
+      "petfinder_state_name": "Sarawak",
+      "normalized_key": "sarawak",
+      "confirmed_from_file": false
+    },
+    "pending:selangor": {
+      "petfinder_state_name": "Selangor",
+      "normalized_key": "selangor",
+      "confirmed_from_file": false
+    },
+    "pending:terengganu": {
+      "petfinder_state_name": "Terengganu",
+      "normalized_key": "terengganu",
+      "confirmed_from_file": false
+    }
+  },
+  "mapping_note": "Keys 'pending:*' anchor the mapping by normalized state name. The exact numeric StateID -> StateName pairing must be read from state_labels.csv inside the Kaggle starter ZIP in Fase B (open.dosm.gov.my has no PetFinder StateIDs; values are never invented)."
+}

@@ -1,0 +1,31 @@
+# --- Competition / Kaggle data (never commit) ---
+data/raw/
+!data/raw/.gitkeep
+*.zip
+*.7z
+kaggle.json
+
+# --- Secrets / credentials ---
+.env
+.env.*
+*.pem
+*.key
+credentials*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# --- Node ---
+node_modules/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

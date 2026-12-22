@@ -1,0 +1,94 @@
+{
+  "label": "[S] calibrated simulation — not platform performance",
+  "disclaimer": "Simulación calibrada con benchmarks públicos; no mide el desempeño real de la plataforma.",
+  "mobile_campaign_8pct": {
+    "seed": 42,
+    "n_paths": 10000,
+    "params": {
+      "visits_per_day": 150.0,
+      "campaign_days": 30,
+      "conversion_pct": 0.08,
+      "retention_pct": 0.189,
+      "retention_with_match_pct": 0.519,
+      "match_uplift_pct": 0.205,
+      "daily_match_cap_rm": 300.0,
+      "animal_mix_cat_pct": 0.62,
+      "animals_managed": 4,
+      "emergency_days_range": [
+        0,
+        0
+      ]
+    },
+    "net_rm_p10_pessimist": 19439.94,
+    "net_rm_p50_base": 20929.14,
+    "net_rm_p90_optimist": 22423.37,
+    "gross_rm_mean": 22180.3,
+    "prob_vet_cost_covered": 1.0
+  },
+  "welfare_control_5pct": {
+    "seed": 42,
+    "n_paths": 10000,
+    "params": {
+      "visits_per_day": 150.0,
+      "campaign_days": 30,
+      "conversion_pct": 0.05,
+      "retention_pct": 0.189,
+      "retention_with_match_pct": 0.519,
+      "match_uplift_pct": 0.205,
+      "daily_match_cap_rm": 300.0,
+      "animal_mix_cat_pct": 0.62,
+      "animals_managed": 4,
+      "emergency_days_range": [
+        0,
+        0
+      ]
+    },
+    "net_rm_p10_pessimist": 11392.08,
+    "net_rm_p50_base": 12598.56,
+    "net_rm_p90_optimist": 13807.6,
+    "gross_rm_mean": 13859.48,
+    "prob_vet_cost_covered": 1.0
+  },
+  "tornado_mobile": [
+    {
+      "param": "__base_p50_rm__",
+      "swing_rm": 20918.14
+    },
+    {
+      "param": "conversion_pct",
+      "low_p50_rm": 12610.1,
+      "high_p50_rm": 20918.14,
+      "swing_rm": 8308.04
+    },
+    {
+      "param": "retention_pct",
+      "low_p50_rm": 20918.14,
+      "high_p50_rm": 25392.33,
+      "swing_rm": 4474.19
+    },
+    {
+      "param": "animals_managed",
+      "low_p50_rm": 19674.68,
+      "high_p50_rm": 21562.18,
+      "swing_rm": 1887.5
+    },
+    {
+      "param": "match_uplift_pct",
+      "low_p50_rm": 20614.28,
+      "high_p50_rm": 21165.02,
+      "swing_rm": 550.74
+    },
+    {
+      "param": "emergency_days_range",
+      "low_p50_rm": 20583.58,
+      "high_p50_rm": 20918.14,
+      "swing_rm": 334.56
+    },
+    {
+      "param": "visits_per_day",
+      "low_p50_rm": -1070.18,
+      "high_p50_rm": -1061.37,
+      "swing_rm": 8.81
+    }
+  ]
+}
