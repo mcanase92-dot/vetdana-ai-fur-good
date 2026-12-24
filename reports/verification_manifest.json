@@ -1,8 +1,8 @@
 {
   "schema_version": "vetdana-verification-manifest-v2.3",
-  "generated_at_utc": "2026-12-22T22:11:35Z",
-  "verified_code_commit_sha": "ae757fc369cb83babc4120315d5f1aa876c18172",
-  "verified_code_tree_sha": "1b155337ae7fe9b60b6c92d1da714d5902ba8f81",
+  "generated_at_utc": "2026-12-24T08:53:09Z",
+  "verified_code_commit_sha": "c3050239c0497a93ed57963dbc56ae6b3ae8160a",
+  "verified_code_tree_sha": "fc92af70e253614865b5b23859cb0490c45948f0",
   "manifest_commit_rule": "Commit reports/verification_manifest.json alone right after this run so `git diff <verified_code_commit_sha>..HEAD --name-only` == ['reports/verification_manifest.json'].",
   "environment": {
     "python": "3.14.3",
@@ -10,23 +10,23 @@
     "os": "Windows-11-10.0.26300-SP0"
   },
   "writeup_word_counts": {
-    "whitespace_words": 1259,
-    "regex_words": 1440,
+    "whitespace_words": 1262,
+    "regex_words": 1460,
     "limits": {
       "whitespace_max": 1420,
       "regex_max_exclusive": 1480
     }
   },
   "web_dist_stats": {
-    "file_count": 28,
-    "total_bytes": 1027570,
-    "total_kb": 1003.5,
-    "largest_file_kb": 302.1,
+    "file_count": 30,
+    "total_bytes": 1088274,
+    "total_kb": 1062.8,
+    "largest_file_kb": 302.9,
     "readme_exact_stats_match": true,
     "writeup_exact_stats_match": true
   },
   "e2e_browser_summary": {
-    "passed": 5,
+    "passed": 7,
     "skipped": 0,
     "mandatory_zero_skipped": true
   },
@@ -53,18 +53,18 @@
     "deployed_treeshap_evidence.json": "06fb5c3fac0fd8a30ec1ebc045f88dec7e2a42df3f45504c9f4c0263ec9bf68a",
     "python_hashes.json": "5ca7ba724ddd2c7104edf45cb1eaf15c801c10053808e0e450393ac74f7f170b",
     "scorer_parity_vectors.json": "2bee6d988ca2acb3345f0f4da29096497c98d37268e7ecd2b42e4951e644804d",
-    "WRITEUP_FINAL.md": "857a98c8f36d3e5554b4036aa6241c477be90b34512bd4b423ff50a189760a72",
-    "VIDEO_SCRIPT_FINAL.md": "8f7aaad8ea5901392cdf4cc32fff6416f78132f01f3c09b290429d39d316069f",
-    "VIDEO_PRODUCTION_CHECKLIST.md": "cbf35c1ad77bad088d545cc806c5abf4eda6e43eb01f6dcb7b4990842deac4a3",
-    "README.md": "0040db6c4f5c2da4b92c19167397e9befcfb0246ffd14fecd56d3f0e81596fa4",
-    "vetdana_kaggle_notebook.ipynb": "f111b8e47a4e3781e6cee470977f8b47ef41b4070911aebeda4b6775089ea527",
-    "web_dist_index.html": "0376a68cf1e01f4c09299fea00798dcb79caf8bd15a73af7d280c9a638e42104",
-    "demo_video_mp4": "066355b90f84f99f9748776f680b61012650d6e365318e3465ab9ff9181f475c"
+    "WRITEUP_FINAL.md": "0c63c8a6cd700b7bee64be468672d095cce234d6d7fe3b1e32185184d6bfe3d1",
+    "VIDEO_SCRIPT_FINAL.md": "217a067e7d0fb6f327d84979d580391b5ee7a87dfdacdb2c79adda45554e5d5b",
+    "VIDEO_PRODUCTION_CHECKLIST.md": "56dad7792b3e0150851d9b2ee56c969be462d78c4ecb8683e29150eb4e5fa6f8",
+    "README.md": "7b8f11e406b063e0a17b5043683c7ecc561120deafd720cda41511ef4e6508ca",
+    "vetdana_kaggle_notebook.ipynb": "eaa4c07fb512cd1afbc98e74f9e16b6577d000ab499a43115f8e65a487e1eba6",
+    "web_dist_index.html": "71ccb47d9b87027921097ee4925f345d85c6028cafa491939c1fe7b77edba1b0",
+    "demo_video_mp4": "4c64c5d55fe92862c63d7d287180afc249e17193c498e825b9bf375946b8cdc3"
   },
   "hp_sync": {
     "checked": true,
     "reachable": true,
-    "hp_commit_sha": "ae757fc369cb83babc4120315d5f1aa876c18172",
+    "hp_commit_sha": "c3050239c0497a93ed57963dbc56ae6b3ae8160a",
     "commit_matches_local": true,
     "hp_working_tree_clean": true,
     "hp_stale_loose_files": 0,
@@ -94,7 +94,7 @@
       "cmd": "npm.cmd run sync-assets",
       "cwd": "web",
       "exit_code": 0,
-      "elapsed_s": 0.41,
+      "elapsed_s": 0.38,
       "output_tail": "> vetdana-web@0.1.0 sync-assets\n> node scripts/sync_assets.mjs\n\ncopied risk_model_v2_real.json 309384 bytes\ncopied demo_campaigns.json 22599 bytes\ncopied v2_tournament_report.json 14697 bytes\ncopied v2_malaysia_discoveries.json 14174 bytes\ncopied unit_economics_table.json 10009 bytes\ncopied fundraising_mc.json 2405 bytes\ncopied bot_benchmark.json 698 bytes\ncopied photo_shield_benchmark.json 13198 bytes\ncopied 16 oxford webp photos\ncopied malaysia_state_context.csv\nsync-assets OK",
       "ok": true
     },
@@ -102,40 +102,40 @@
       "cmd": "npm.cmd run build",
       "cwd": "web",
       "exit_code": 0,
-      "elapsed_s": 2.91,
-      "output_tail": "> vetdana-web@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v5.4.21 building for production...\ntransforming...\n\u2713 54 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.13 kB \u2502 gzip:  0.63 kB\ndist/assets/index-CoOZIcux.css   19.52 kB \u2502 gzip:  4.79 kB\ndist/assets/index-BILNj6_q.js   282.45 kB \u2502 gzip: 95.92 kB\n\u2713 built in 497ms",
+      "elapsed_s": 2.75,
+      "output_tail": "> vetdana-web@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v5.4.21 building for production...\ntransforming...\n\u2713 56 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.13 kB \u2502 gzip:   0.63 kB\ndist/assets/index-C_Er64tK.css   20.17 kB \u2502 gzip:   4.94 kB\ndist/assets/index-B6KIQEGe.js   300.45 kB \u2502 gzip: 103.03 kB\n\u2713 built in 477ms",
       "ok": true
     },
     {
       "cmd": "npm.cmd test -- --run",
       "cwd": "web",
       "exit_code": 0,
-      "elapsed_s": 1.41,
-      "output_tail": "> vetdana-web@0.1.0 test\n> vitest run --run\n\n\n RUN  v2.1.9 <repo>/web\n\n \u2713 tests/smoke.test.ts (24 tests) 175ms\n\n Test Files  1 passed (1)\n      Tests  24 passed (24)\n   Start at  23:11:11\n   Duration  663ms (transform 86ms, setup 0ms, collect 128ms, tests 175ms, environment 0ms, prepare 123ms)",
+      "elapsed_s": 1.36,
+      "output_tail": "> vetdana-web@0.1.0 test\n> vitest run --run\n\n\n RUN  v2.1.9 <repo>/web\n\n \u2713 tests/smoke.test.ts (29 tests) 181ms\n\n Test Files  1 passed (1)\n      Tests  29 passed (29)\n   Start at  09:52:38\n   Duration  651ms (transform 90ms, setup 0ms, collect 130ms, tests 181ms, environment 0ms, prepare 139ms)",
       "ok": true
     },
     {
       "cmd": "<repo>\\.venv\\Scripts\\python.exe scripts/benchmark_scorer_latency.py --verify-only",
       "cwd": ".",
       "exit_code": 0,
-      "elapsed_s": 0.89,
-      "output_tail": "{\n  \"verify_only\": true,\n  \"artifact_sha256_match\": true,\n  \"live_full_predict_median_ms\": 0.4931,\n  \"saved_full_predict_median_ms\": 0.5017\n}",
+      "elapsed_s": 0.78,
+      "output_tail": "{\n  \"verify_only\": true,\n  \"artifact_sha256_match\": true,\n  \"live_full_predict_median_ms\": 0.4621,\n  \"saved_full_predict_median_ms\": 0.5017\n}",
       "ok": true
     },
     {
       "cmd": "<repo>\\.venv\\Scripts\\python.exe -m pytest -q --ignore=tests/test_e2e_browser.py",
       "cwd": ".",
       "exit_code": 0,
-      "elapsed_s": 4.04,
-      "output_tail": "........................................................................ [ 86%]\n...........                                                              [100%]\n============================== warnings summary ===============================\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\n  <repo>\\.venv\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n    warnings.warn(depr_msg, FutureWarning)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n83 passed, 6 warnings in 3.19s",
+      "elapsed_s": 4.01,
+      "output_tail": "........................................................................ [ 86%]\n...........                                                              [100%]\n============================== warnings summary ===============================\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\ntests/test_train_pipeline.py::test_fit_single_best_calibrator_oof_single_valid\n  <repo>\\.venv\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n    warnings.warn(depr_msg, FutureWarning)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n83 passed, 6 warnings in 3.28s",
       "ok": true
     },
     {
       "cmd": "<repo>\\.venv\\Scripts\\python.exe -m pytest -v tests/test_e2e_browser.py",
       "cwd": ".",
       "exit_code": 0,
-      "elapsed_s": 9.21,
-      "output_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- <repo>\\.venv\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: <repo>\nconfigfile: pyproject.toml\ncollecting ... collected 5 items\n\ntests/test_e2e_browser.py::test_intake_shield_and_math PASSED            [ 20%]\ntests/test_e2e_browser.py::test_desktop_checkout_receipt PASSED          [ 40%]\ntests/test_e2e_browser.py::test_impact_subtabs_no_nan PASSED             [ 60%]\ntests/test_e2e_browser.py::test_trilingual_and_mobile PASSED             [ 80%]\ntests/test_e2e_browser.py::test_mobile_no_horizontal_overflow PASSED     [100%]\n\n============================== 5 passed in 8.86s ==============================",
+      "elapsed_s": 16.49,
+      "output_tail": "platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- <repo>\\.venv\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: <repo>\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_e2e_browser.py::test_intake_shield_and_math PASSED            [ 14%]\ntests/test_e2e_browser.py::test_desktop_checkout_receipt PASSED          [ 28%]\ntests/test_e2e_browser.py::test_impact_subtabs_no_nan PASSED             [ 42%]\ntests/test_e2e_browser.py::test_trilingual_and_mobile PASSED             [ 57%]\ntests/test_e2e_browser.py::test_mobile_no_horizontal_overflow PASSED     [ 71%]\ntests/test_e2e_browser.py::test_embeddable_widget_demo_and_deeplink PASSED [ 85%]\ntests/test_e2e_browser.py::test_share_invoice_card_and_tranche_sponsor PASSED [100%]\n\n============================= 7 passed in 16.12s ==============================",
       "ok": true
     }
   ],
