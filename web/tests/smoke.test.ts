@@ -15,6 +15,7 @@ import {
   type InvoiceLine,
 } from "../src/lib/invoice";
 import { ACTIONABLE_FEATURES, FACTOR_TIPS, factorTip } from "../src/lib/factors";
+import { computeTranchePlan, buildAntiScamShareText, buildQrMatrixFromSha } from "../src/lib/share";
 import { RAILS, railFee, parseStateCsv, parseCsvRecords } from "../src/util";
 
 // Static dist smoke + engine unit tests (import the twin engines through the
@@ -386,4 +387,155 @@ test("#19 parseCsvRecords: quoted commas and doubled-quote escapes", () => {
   // embedded newline inside a quoted field survives as part of the cell
   const multi = parseCsvRecords('a,"line1\nline2",b');
   expect(multi).toEqual([["a", "line1\nline2", "b"]]);
+});
+
+// ===========================================================================
+// v2.4 — 1-line <vetdana-invoice-card> plugin: exact math parity with the
+// deployed scorer + invoice modules, asserted on all 8 demo campaigns.
+// ===========================================================================
+const SHA_FIXTURE = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+type WidgetCore = {
+  loadArtifact: (a: unknown) => unknown;
+  buildFeatureVector: (m: never, fp: Record<string, number>, c: null) => number[];
+  predict: (m: never, x: number[]) => { raw_logit: number; prob_calibrated: number; contribs: number[] };
+  canonicalInvoiceString: (lines: InvoiceLine[], phash: string) => string;
+  sha256Hex: (t: string) => Promise<string>;
+  classifyLine: (amount: number, tariffId: string | null) => string | null;
+};
+
+async function loadWidgetCore(): Promise<WidgetCore> {
+  const src = await readFile(join(WEB, "public/vetdana-widget.js"), "utf8");
+  new Function(src)();
+  const core = (globalThis as unknown as { VetDanaWidgetCore?: WidgetCore }).VetDanaWidgetCore;
+  if (!core) throw new Error("vetdana-widget.js did not install globalThis.VetDanaWidgetCore");
+  return core;
+}
+
+type CampaignDoc = {
+  campaign_id: string;
+  features_preview: Record<string, number>;
+  photo: { phash: string; species: string };
+  invoice: { invoice_id: string; lines: { line: string; qty: number; unit_rm: number; line_total_rm: number }[] };
+};
+const invoiceCampaigns = campaigns as unknown as CampaignDoc[];
+
+test("v2.4 widget core: exact parity with scorer + invoice on all 8 demo campaigns", async () => {
+  expect(invoiceCampaigns.length).toBe(8);
+  const core = await loadWidgetCore();
+  const wModel = core.loadArtifact(artifact) as never;
+  for (const c of invoiceCampaigns) {
+    const xW = core.buildFeatureVector(wModel, c.features_preview, null);
+    const xS = buildFeatureVector(model, c.features_preview, null);
+    expect(xW).toHaveLength(28);
+    xW.forEach((v, i) => expect(Object.is(v, xS[i]) || (Number.isNaN(v) && Number.isNaN(xS[i]))).toBe(true));
+    const w = core.predict(wModel, xW);
+    const s = predict(model, xS);
+    expect(Math.abs(w.raw_logit - s.raw_logit)).toBe(0);
+    expect(Math.abs(w.prob_calibrated - s.prob_calibrated)).toBeLessThan(1e-12);
+    expect(w.contribs).toHaveLength(28);
+    for (let i = 0; i < 28; i++) expect(Math.abs(w.contribs[i] - s.contribs[i])).toBeLessThan(1e-12);
+    // exact Lundberg identity also inside the widget core
+    expect(Math.abs(w.contribs.reduce((a, b) => a + b, 0) + (w as unknown as { expected_value: number }).expected_value - w.raw_logit)).toBeLessThan(1e-9);
+    // SHA-256 canonical invoice seal parity
+    const lines: InvoiceLine[] = c.invoice.lines.map((l, i) => ({
+      key: `${i}:${l.line.trim().toLowerCase()}`,
+      name: l.line,
+      amount: l.line_total_rm,
+      tariffId: null,
+    }));
+    const hW = await core.sha256Hex(core.canonicalInvoiceString(lines, c.photo.phash));
+    const hS = await sha256Hex(canonicalInvoiceString(lines, c.photo.phash));
+    expect(hW).toBe(hS);
+    expect(hW).toMatch(/^[0-9a-f]{64}$/);
+  }
+});
+
+test("v2.4 widget core: tariff classification matches invoice.ts", async () => {
+  const core = await loadWidgetCore();
+  for (const [amount, tariffId] of [
+    [50, "consulta"], [75, "consulta"], [120, "consulta"], [10, "consulta"], [500, "neuter_cat"], [100, null],
+  ] as [number, string | null][]) {
+    expect(core.classifyLine(amount, tariffId)).toBe(classifyLine(amount, tariffId));
+  }
+});
+
+// ---- v2.4 · invoice-tranche sponsor (auto-stop at 100%) -------------------
+test("share.computeTranchePlan: cent-exact tranches with final tranche capped to the balance", () => {
+  const p = computeTranchePlan(526.68, 35, 25);
+  expect(p.remainingRm).toBe(342.34);
+  expect(p.trancheCount).toBe(14);
+  expect(p.regularTrancheRm).toBe(25);
+  expect(p.finalTrancheRm).toBe(17.34);
+  expect(p.autoStopRule).toBe("AUTO_STOP_AT_100_PCT_INVOICE");
+  // never over-collect: (N-1)*regular + final == remaining, cent-exact
+  expect(Math.round(((p.trancheCount - 1) * p.regularTrancheRm + p.finalTrancheRm) * 100)).toBe(Math.round(p.remainingRm * 100));
+  // gift larger than the balance => single tranche capped at the balance
+  const q = computeTranchePlan(100, 0, 150);
+  expect(q.trancheCount).toBe(1);
+  expect(q.regularTrancheRm).toBe(100);
+  expect(q.finalTrancheRm).toBe(100);
+  // fully-funded invoice => zero balance, one zero tranche (auto-stop)
+  const z = computeTranchePlan(450, 100, 25);
+  expect(z.remainingRm).toBe(0);
+  expect(z.trancheCount).toBe(1);
+  expect(z.finalTrancheRm).toBe(0);
+  // defensive: non-positive monthly falls back to one full tranche
+  const bad = computeTranchePlan(100, 0, 0);
+  expect(bad.trancheCount).toBe(1);
+  expect(bad.finalTrancheRm).toBe(100);
+});
+
+// ---- v2.4 · anti-scam trilingual share text -------------------------------
+test("share.buildAntiScamShareText: EN/BM/ZH all carry the SIMULATED DEMO note, short seal and RM math", () => {
+  const base = {
+    title: "Milo the Abyssinian", clinicName: "Klinik Haiwan Sayang KL (FICTIONAL)",
+    invoiceId: "DEMO-INV-001", raisedRm: 184.37, goalRm: 526.68, sha256: SHA_FIXTURE,
+    shareUrl: "https://vetdana.example.invalid/c/1",
+  };
+  for (const lang of ["en", "bm", "zh"] as const) {
+    const txt = buildAntiScamShareText({ ...base, lang });
+    expect(txt).toContain("SIMULATED DEMO");
+    expect(txt).toContain("0123456789abcdef");
+    expect(txt).toContain("DuitNow QR 0% fee (simulated demo)");
+    expect(txt).toContain("RM 184.37 / RM 526.68");
+    expect(txt).toContain("https://vetdana.example.invalid/c/1");
+    expect(txt).toContain("DEMO-INV-001");
+    if (lang === "zh") expect(/[\u4e00-\u9fff]/.test(txt)).toBe(true);
+  }
+  expect(buildAntiScamShareText({ ...base, lang: "en" })).toMatch(/anti-scam|scam/i);
+  expect(buildAntiScamShareText({ ...base, lang: "bm" }).toLowerCase()).toContain("penipuan");
+});
+
+// ---- v2.4 · deterministic simulated DuitNow QR matrix ---------------------
+test("share.buildQrMatrixFromSha: deterministic 21x21 with 3 valid finder corners", () => {
+  const m1 = buildQrMatrixFromSha(SHA_FIXTURE);
+  const m2 = buildQrMatrixFromSha(SHA_FIXTURE);
+  expect(JSON.stringify(m1)).toBe(JSON.stringify(m2));
+  expect(m1.length).toBe(21);
+  m1.forEach((row) => expect(row.length).toBe(21));
+  const finderOk = (m: boolean[][], r0: number, c0: number) => {
+    for (let i = 0; i < 7; i++) {
+      for (let j = 0; j < 7; j++) {
+        const ring = Math.max(Math.abs(i - 3), Math.abs(j - 3));
+        expect(m[r0 + i][c0 + j], `ring ${ring}`).toBe(ring !== 2);
+      }
+    }
+  };
+  finderOk(m1, 0, 0);
+  finderOk(m1, 0, 14);
+  finderOk(m1, 14, 0);
+  // white separators next to the finder squares
+  for (let k = 0; k < 8; k++) {
+    expect(m1[7][k]).toBe(false); // top-left bottom separator
+    expect(m1[k][7]).toBe(false); // top-left right separator
+    expect(m1[13][k]).toBe(false); // bottom-left top separator
+  }
+  for (let c = 14; c <= 20; c++) expect(m1[7][c]).toBe(false); // top-left row-7 tail
+  for (let r = 0; r <= 6; r++) expect(m1[r][13]).toBe(false); // top-right left separator
+  // different sha => different data region
+  const other = buildQrMatrixFromSha("f".repeat(64));
+  expect(JSON.stringify(other)).not.toBe(JSON.stringify(m1));
+  // invalid inputs are rejected
+  expect(() => buildQrMatrixFromSha("nope")).toThrow();
 });

@@ -5,6 +5,8 @@ import { fmtRM, railFee, RAILS } from "../util";
 import { getModel } from "../App";
 import { riskProbFor } from "./Campaigns";
 import { demoProgress } from "../components/CampaignCard";
+import ShareInvoiceCard from "../components/ShareInvoiceCard";
+import { computeTranchePlan } from "../lib/share";
 
 const ANCHORS = [
   { rm: 10, equivKey: "detail.equiv10" },
@@ -44,6 +46,14 @@ export default function CampaignDetail({ t, lang, campaign, onBack }: Props) {
   const fee = railFee(rail, finalAmount);
   const net = finalAmount - fee;
   const pct = demoProgress(campaign.campaign_id);
+  const tranchePlan = computeTranchePlan(campaign.goal_rm, pct, finalAmount || 25);
+  const trancheReceiptLine = monthly
+    ? t("detail.tranche.receipt_line", {
+        count: tranchePlan.trancheCount,
+        regular: fmtRM(tranchePlan.regularTrancheRm),
+        final: fmtRM(tranchePlan.finalTrancheRm),
+      })
+    : null;
   // guest checkout: the name field is optional and never used downstream
   const nameUnusedOk = name; void nameUnusedOk;
 
@@ -59,6 +69,13 @@ export default function CampaignDetail({ t, lang, campaign, onBack }: Props) {
             <span className="stamp-demo">{t("card.demo")}</span>
           </div>
 
+          {/* Step 3+ (and receipt): anti-scam share card stays reachable */}
+          {step === 3 && (
+            <div style={{ marginTop: 12 }}>
+              <ShareInvoiceCard t={t} lang={lang} campaign={campaign} raisedPct={pct} />
+            </div>
+          )}
+
           {/* Step 1 anchors: bill + escrow above/below fold */}
           {step === 1 && (
             <>
@@ -69,6 +86,9 @@ export default function CampaignDetail({ t, lang, campaign, onBack }: Props) {
               <div className="panel" style={{ marginTop: 12 }}>
                 <h4>{t("detail.escrow")}</h4>
                 <EscrowTimeline t={t} completedStep={receiptDone ? 1 : 0} />
+              </div>
+              <div style={{ marginTop: 12 }}>
+                <ShareInvoiceCard t={t} lang={lang} campaign={campaign} raisedPct={pct} />
               </div>
             </>
           )}
@@ -124,9 +144,29 @@ export default function CampaignDetail({ t, lang, campaign, onBack }: Props) {
                 />
               </label>
               <label className="checkbox">
-                <input type="checkbox" checked={monthly} onChange={(e) => setMonthly(e.target.checked)} />
+                <input
+                  type="checkbox"
+                  data-testid="monthly-tranche-toggle"
+                  checked={monthly}
+                  onChange={(e) => setMonthly(e.target.checked)}
+                />
                 {t("detail.monthly")}
               </label>
+              {monthly && (
+                <div className="callout callout--green" data-testid="tranche-plan-box" style={{ marginTop: 0 }}>
+                  <strong>{t("detail.tranche.title")}</strong>
+                  <br />
+                  {t("detail.tranche.remaining", { remaining: fmtRM(tranchePlan.remainingRm) })}
+                  <br />
+                  {t("detail.tranche.count", {
+                    count: tranchePlan.trancheCount,
+                    regular: fmtRM(tranchePlan.regularTrancheRm),
+                    final: fmtRM(tranchePlan.finalTrancheRm),
+                  })}
+                  <br />
+                  <em>{t("detail.tranche.autostop")}</em>
+                </div>
+              )}
               {risk !== undefined && (
                 <div className="callout callout--blue">
                   {t("intake.human.freq", { per100: Math.round(risk * 100) })}
@@ -135,6 +175,14 @@ export default function CampaignDetail({ t, lang, campaign, onBack }: Props) {
               <button className="btn btn--go btn--block" onClick={() => setStep(2)}>
                 {t("detail.next")} →
               </button>
+              <a
+                className="btn btn--ghost btn--block"
+                data-testid="detail-widget-demo-link"
+                style={{ marginTop: 8 }}
+                href={`/widget-demo.html?campaign=${encodeURIComponent(campaign.campaign_id)}&lang=${lang}`}
+              >
+                {t("detail.plugin.cta")}
+              </a>
             </>
           )}
 
@@ -215,16 +263,19 @@ export default function CampaignDetail({ t, lang, campaign, onBack }: Props) {
           )}
 
           {step === 3 && receiptDone && (
-            <ReceiptCard
-              t={t}
-              amount={finalAmount}
-              rail={railKey}
-              net={net}
-              campaign={campaign}
-              receiptEmail={email.trim() || "simulated-receipt@example.com"}
-              onBack={onBack}
-              onReset={() => { setReceiptDone(false); setStep(1); }}
-            />
+            <>
+              <ReceiptCard
+                t={t}
+                amount={finalAmount}
+                rail={railKey}
+                net={net}
+                campaign={campaign}
+                receiptEmail={email.trim() || "simulated-receipt@example.com"}
+                trancheLine={trancheReceiptLine}
+                onBack={onBack}
+                onReset={() => { setReceiptDone(false); setStep(1); }}
+              />
+            </>
           )}
         </div>
       </div>
@@ -232,9 +283,10 @@ export default function CampaignDetail({ t, lang, campaign, onBack }: Props) {
   );
 }
 
-function ReceiptCard({ t, amount, rail, net, campaign, receiptEmail, onBack, onReset }: {
+function ReceiptCard({ t, amount, rail, net, campaign, receiptEmail, trancheLine, onBack, onReset }: {
   t: TFunc; amount: number; rail: string; net: number; campaign: Campaign;
   receiptEmail: string;
+  trancheLine?: string | null;
   onBack: () => void; onReset: () => void;
 }) {
   const serial = `VD-2026-${String(
@@ -248,6 +300,11 @@ function ReceiptCard({ t, amount, rail, net, campaign, receiptEmail, onBack, onR
         <p className="receipt__no">{t("detail.receipt.no")} #{serial}</p>
         <p className="meta-line" data-testid="receipt-email">{receiptEmail}</p>
         <p className="meta-line">{fmtRM(amount)} · {t(`rail.${rail}`)} · {t("detail.net_to_clinic")}: {fmtRM(net)}</p>
+        {trancheLine && (
+          <p className="meta-line" data-testid="receipt-tranche-line" style={{ color: "#0F766E", fontWeight: 600 }}>
+            {trancheLine}
+          </p>
+        )}
         <p className="meta-line">{t("detail.receipt.note")}</p>
         <p className="meta-line">{t("detail.privacy_local")}</p>
         <div className="callout callout--blue" style={{ margin: "10px 0" }}>

@@ -14,6 +14,7 @@ interface Props {
   campaigns: Campaign[];
   states: StateContext[];
   resetKey?: number;
+  initialCampaignId?: string | null;
   onGoIntake?: () => void;
 }
 
@@ -43,7 +44,7 @@ export function riskProbFor(model: unknown, c: Campaign): number | undefined {
   }
 }
 
-export default function CampaignsTab({ t, lang, campaigns, states, resetKey, onGoIntake }: Props) {
+export default function CampaignsTab({ t, lang, campaigns, states, resetKey, initialCampaignId, onGoIntake }: Props) {
   const [model, setModel] = useState<unknown>(null);
   const [species, setSpecies] = useState<SpeciesFilter>("all");
   const [selected, setSelected] = useState<Campaign | null>(null);
@@ -51,6 +52,13 @@ export default function CampaignsTab({ t, lang, campaigns, states, resetKey, onG
   useEffect(() => {
     setSelected(null);
   }, [resetKey]);
+
+  // Deep link /?campaign=<id> opens that campaign detail directly.
+  useEffect(() => {
+    if (!initialCampaignId) return;
+    const c = campaigns.find((x) => x.campaign_id === initialCampaignId);
+    if (c) setSelected(c);
+  }, [initialCampaignId, campaigns]);
 
   useEffect(() => {
     getModel().then(setModel).catch(() => setModel(null));
@@ -113,6 +121,27 @@ export default function CampaignsTab({ t, lang, campaigns, states, resetKey, onG
             <img src={`/img/oxford/${hero.photo.file}`} alt={`${hero.photo.breed} — Oxford-IIIT (CC BY-SA 4.0)`} />
           )}
           <span className="stamp-demo">{t("card.demo")}</span>
+        </div>
+      </section>
+
+      <section className="panel plugin-band" style={{ marginTop: 16 }}>
+        <h3 style={{ marginTop: 0 }}>{t("plugin.title")}</h3>
+        <p className="meta-line">{t("plugin.body")}</p>
+        <code
+          style={{
+            display: "block", fontFamily: "ui-monospace, Consolas, monospace", fontSize: 12,
+            background: "#071e36", color: "#b7f0dd", padding: "10px 12px", borderRadius: 10,
+            wordBreak: "break-all", lineHeight: 1.6,
+          }}
+        >{`<vetdana-invoice-card campaign-id="${(campaigns[0] && campaigns[0].campaign_id) || "DEMO-CAMP-001"}" lang="${lang}"></vetdana-invoice-card>`}</code>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
+          <a
+            className="btn btn--primary"
+            data-testid="campaign-plugin-demo-link"
+            href={`/widget-demo.html?lang=${lang}`}
+          >
+            {t("plugin.cta")}
+          </a>
         </div>
       </section>
 

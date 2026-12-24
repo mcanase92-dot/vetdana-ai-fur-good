@@ -80,10 +80,21 @@ interface AppProps {
   initialTab?: TabKey;
 }
 
+// Deep-link params: /?campaign=<id>&lang=<en|bm|zh> (used by the 1-line
+// <vetdana-invoice-card> plugin CTA). Without params behaviour is identical.
+const URL_PARAMS =
+  typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
+const URL_CAMPAIGN_ID = URL_PARAMS.get("campaign") || null;
+const URL_LANG_RAW = (URL_PARAMS.get("lang") || "").toLowerCase();
+export function urlCampaignId(): string | null {
+  return URL_CAMPAIGN_ID;
+}
+
 export default function App({ shared, sessionCampaigns, addSessionCampaign, initialTab }: AppProps) {
   const [tab, setTab] = useState<TabKey>(initialTab ?? "campaigns");
   const [campaignsResetKey, setCampaignsResetKey] = useState(0);
   const [lang, setLang] = useState<Lang>(() => {
+    if (URL_LANG_RAW === "bm" || URL_LANG_RAW === "zh" || URL_LANG_RAW === "en") return URL_LANG_RAW;
     const saved = localStorage.getItem("vetdana.lang");
     return saved === "bm" || saved === "zh" ? saved : "en";
   });
@@ -156,6 +167,7 @@ export default function App({ shared, sessionCampaigns, addSessionCampaign, init
             campaigns={allCampaigns}
             states={shared.states}
             resetKey={campaignsResetKey}
+            initialCampaignId={URL_CAMPAIGN_ID}
             onGoIntake={() => setTab("intake")}
           />
         )}

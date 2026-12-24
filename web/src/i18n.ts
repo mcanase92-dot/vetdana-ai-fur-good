@@ -361,6 +361,28 @@ const EN: Dict = {
   "common.required": "Enter a valid email, or leave it empty — the receipt is simulated and stays in your browser.",
   "common.live": "LIVE (added this session)",
   "footer.note": "Built for the Kaggle PetFinder.my AI Fur Good hackathon · SIMULATED DEMO — no real donations, clinics or sponsors.",
+
+  "detail.plugin.cta": "View this campaign as a 1-line embed plugin →",
+  "plugin.title": "1-Line Drop-In Plugin for Rescue Listings (<vetdana-invoice-card>)",
+  "plugin.body":
+    "Paste one line into any rescue listing page — the card computes long-stay risk, Malaysian vet tariff bands and the anti-scam SHA-256 seal right in the visitor's browser.",
+  "plugin.cta": "Open Live Host Listing Demo →",
+  "share.title": "Anti-Scam Share Card (WhatsApp / Telegram)",
+  "share.body":
+    "One PNG card + anti-scam text with the itemized invoice, the 64-hex SHA-256 seal and a simulated DuitNow QR (bank fee RM 0.00) — to stop photo-swap scams in Malaysian rescue groups.",
+  "share.download": "Download PNG Card",
+  "share.whatsapp": "Share on WhatsApp",
+  "share.telegram": "Share on Telegram",
+  "share.copy": "Copy Anti-Scam Text",
+  "share.copied": "Copied ✓",
+  "detail.tranche.title": "Invoice-Tranche Sponsor — Auto-Stops at 100%",
+  "detail.tranche.remaining": "Outstanding balance on this vet bill: {remaining}",
+  "detail.tranche.count":
+    "{count} monthly tranches of {regular} (last tranche adjusted to {final} — exact balance, never a sen over)",
+  "detail.tranche.autostop":
+    "Auto-stops the moment this clinic invoice reaches 100% — you sponsor one real vet bill, not an infinite food-bowl subscription.",
+  "detail.tranche.receipt_line":
+    "Monthly tranche plan: {count} × {regular} (final {final}) — auto-stops at 100% of this invoice",
 };
 
 const BM: Dict = {
@@ -627,6 +649,28 @@ const BM: Dict = {
   "common.required": "Masukkan e-mel yang sah, atau biarkan kosong — resit ini disimulasi dan kekal dalam pelayar anda.",
   "common.live": "LANGSUNG (sesi ini)",
   "footer.note": "Dibina untuk naratif Kaggle PetFinder MY · DEMO SIMULASI — tiada derma, klinik atau penaja sebenar.",
+
+  "detail.plugin.cta": "Lihat kempen ini sebagai pemalam sisipan 1-baris →",
+  "plugin.title": "Pemalam Sisipan 1-Baris untuk Senarai Penyelamatan (<vetdana-invoice-card>)",
+  "plugin.body":
+    "Tampal satu baris dalam mana-mana halaman senarai penyelamatan — kad ini mengira risiko penantian panjang, jalur tarif veterinar MY dan meterai anti-penipuan SHA-256 terus dalam pelayar pelawat.",
+  "plugin.cta": "Buka Demo Host Listing Langsung →",
+  "share.title": "Kad Kongsi Anti-Penipuan (WhatsApp / Telegram)",
+  "share.body":
+    "Satu kad PNG + teks anti-penipuan dengan invois terperinci, meterai SHA-256 64-hex dan QR DuitNow simulasi (yuran bank RM 0.00) — untuk menghentikan penipuan tukar foto dalam kumpulan penyelamatan Malaysia.",
+  "share.download": "Muat Turun Kad PNG",
+  "share.whatsapp": "Kongsi di WhatsApp",
+  "share.telegram": "Kongsi di Telegram",
+  "share.copy": "Salin Teks Anti-Penipuan",
+  "share.copied": "Disalin ✓",
+  "detail.tranche.title": "Penaja Ansuran Invois — Auto-Berhenti pada 100%",
+  "detail.tranche.remaining": "Baki tertunggak invois veterinar ini: {remaining}",
+  "detail.tranche.count":
+    "{count} ansuran bulanan {regular} (ansuran akhir dilaras ke {final} — baki tepat, tiada sesen pun lebihan)",
+  "detail.tranche.autostop":
+    "Auto-berhenti sebaik invois klinik ini mencecah 100% — anda menaja satu invois veterinar sebenar, bukan langganan mangkuk makanan tanpa had.",
+  "detail.tranche.receipt_line":
+    "Pelan ansuran bulanan: {count} × {regular} (akhir {final}) — auto-berhenti pada 100% invois ini",
 };
 
 const ZH: Dict = {
@@ -887,6 +931,26 @@ const ZH: Dict = {
   "common.required": "请输入有效的邮箱，或留空——收据为模拟且仅保留在您的浏览器中。",
   "common.live": "现场（本会话）",
   "footer.note": "为 Kaggle PetFinder MY 挑战赛叙事而建 · 演示模拟 — 无真实捐款、诊所或赞助商。",
+
+  "detail.plugin.cta": "以 1 行嵌入式插件查看此项目 →",
+  "plugin.title": "救援列表 1 行嵌入式插件（<vetdana-invoice-card>）",
+  "plugin.body":
+    "在任何救援列表页面粘贴一行代码 — 卡片在访客浏览器内直接计算长期滞留风险、马来西亚兽医收费区间与 64 位 SHA-256 反诈骗印章。",
+  "plugin.cta": "打开实时托管列表演示 →",
+  "share.title": "反诈骗分享卡片（WhatsApp / Telegram）",
+  "share.body":
+    "一张 PNG 卡片 + 含账单明细、64 位 SHA-256 印章与模拟 DuitNow 二维码（银行手续费 RM 0.00）的反诈骗文本 — 阻止马来西亚救援群组的换图诈骗。",
+  "share.download": "下载 PNG 卡片",
+  "share.whatsapp": "分享到 WhatsApp",
+  "share.telegram": "分享到 Telegram",
+  "share.copy": "复制反诈骗文本",
+  "share.copied": "已复制 ✓",
+  "detail.tranche.title": "账单分期认养 — 100% 自动停止",
+  "detail.tranche.remaining": "此兽医账单的未付余额：{remaining}",
+  "detail.tranche.count": "{count} 期每月分期 {regular}（末期调整为 {final} — 精确余额，绝不超收一 sen）",
+  "detail.tranche.autostop":
+    "此诊所账单达到 100% 的瞬间自动停止 — 您认养的是一张真实兽医账单，而非无限粮碗订阅。",
+  "detail.tranche.receipt_line": "每月分期计划：{count} × {regular}（末期 {final}）— 账单 100% 时自动停止",
 };
 
 const DICTS: Record<Lang, Dict> = { en: EN, bm: { ...EN, ...BM }, zh: { ...EN, ...ZH } };

@@ -1,11 +1,15 @@
-"""Automated Studio-Quality 1080p Demo Video Producer for VetDana v2.2 (~2:41, <= 3:00).
+"""Automated Studio-Quality 1080p Demo Video Producer for VetDana v2.4 (~2:47, strictly < 3:00).
 
 Produces a broadcast-grade walkthrough video 100% programmatically:
   1. Synthesizes crisp natural English narration per scene via Microsoft Neural TTS (edge-tts).
   2. Measures exact audio duration per scene via ffprobe and generates synced SRT subtitles.
   3. Drives Playwright Chromium at 1280x720 full-bleed (upscaled crisply to 1920x1080p30, with smooth
-     animated visible cursor) directly against the live VetDana v2.2 app (http://127.0.0.1:4173/).
+     animated visible cursor) directly against the live VetDana v2.4 app (http://127.0.0.1:4173/).
   4. Masters final 1080p30 H.264 + AAC MP4 with clean burned English subtitles via FFmpeg.
+
+v2.4 nine-scene storyboard (the anti-scam hook lands inside the first 25 seconds):
+  00_intro -> 01_antiscam_hook -> 02_widget_plugin -> 03_whatsapp_tranche_checkout ->
+  04_intake_whatif -> 05_treeshap_parity -> 06_impact_ds -> 07_malaysia_cost -> 08_outro
 
 Outputs:
   ../VetDana_FurGood_Demo_v2.mp4
@@ -36,43 +40,39 @@ FFPROBE = shutil.which("ffprobe") or "ffprobe"
 SCENES = [
     {
         "id": "00_intro",
-        "text": "Malaysia's animal rescues pay veterinary bills out of pocket, while Telegram QR scams erode donor trust. Meet VetDana: transparent vet-bill crowdfunding powered by zero-dollar in-browser AI.",
+        "text": "Fake-proof veterinary bills, plus a one-line rescue listing plugin. Meet VetDana: transparent Malaysian vet-bill crowdfunding powered by a 302-kilobyte in-browser AI, at zero dollars per user.",
     },
     {
-        "id": "01_hero_lang",
-        "text": "Every gift settles directly against an itemized clinic invoice — with zero platform fee — across English, Bahasa Malaysia, and Chinese. Everything shown here is an honest simulated demo.",
+        "id": "01_antiscam_hook",
+        "text": "First, stopping Telegram QR and stolen-photo scams. VetDana hashes every photo on-device, flagging recycled catalog photos instantly. Below, our Malaysian vet-invoice checker flags a 2,500-ringgit outlier bill against national tariff bands and stamps a 64-hex SHA-256 fingerprint.",
     },
     {
-        "id": "02_intake_score",
-        "text": "When a rescue cat arrives, the rescuer runs our risk model right inside the browser. No server ever receives a request. The Human View gives clear, actionable steps instead of raw jargon.",
+        "id": "02_widget_plugin",
+        "text": "One script line embeds that exact verified card inside any rescue listing. Here on our simulated host page, vetdana-invoice-card switches live across English, Bahasa Malaysia, and Chinese, swaps animals, and expands exact Lundberg TreeSHAP in-page.",
     },
     {
-        "id": "03_whatif_photo",
-        "text": "With the live What-If Planner, toggling four-plus photos or waiving an upfront adoption fee recomputes long-stay risk in half a millisecond — paired with a zero-kilobyte photo quality check.",
+        "id": "03_whatsapp_tranche_checkout",
+        "text": "Every campaign also draws an anti-scam WhatsApp card on canvas with a demo DuitNow QR, photo pHash, and SHA-256 invoice seal. Donors can sponsor monthly tranches that auto-stop once the bill reaches 100 percent, comparing zero-fee DuitNow QR against FPX and Stripe Malaysia.",
     },
     {
-        "id": "04_inspector",
-        "text": "For the judges, the Technical Inspector runs exact Lundberg TreeSHAP — verified on this exact 302-kilobyte artifact to machine precision against Python's shap library. Reloaded in Node.js on three thousand unseen pets it scores 0.7465 AUC, and 0.7230 across five-fold nested cross-validation — ninety-two percent of our 0.7884 GPU teacher, at zero dollars per user.",
+        "id": "04_intake_whatif",
+        "text": "For rescuers, an unseen animal is scored right in the browser in half a millisecond. The Human View gives clear advice, while the What-If Planner recomputes risk live as you add photos or waive the fee, paired with zero-kilobyte photo diagnostics.",
     },
     {
-        "id": "05_shield_invoice",
-        "text": "Campaign photos are hashed on-device to catch duplicates against the local demo catalog. Below, our Malaysian vet-invoice checker flags outlier clinic prices and computes a local SHA-256 content fingerprint.",
+        "id": "05_treeshap_parity",
+        "text": "The Technical Inspector runs exact Lundberg TreeSHAP, verified to machine precision against Python shap. Reloaded in Node on 3,005 locked unseen pets, this exact 302-kilobyte artifact scores 0.7465 AUC, and 0.7230 across five-fold nested cross-validation.",
     },
     {
-        "id": "06_checkout",
-        "text": "At checkout, donors see dated 2026 Malaysian rail fees side by side: zero-percent DuitNow QR and 39-sen FPX versus Stripe's three percent plus one ringgit. Demo receipt fields stay local in your browser and never touch a server.",
+        "id": "06_impact_ds",
+        "text": "On Impact and Judges, strictly nested RescuerID-grouped validation backs our 0.7884 four-family GPU super-teacher, distillation Pareto frontier, and exhaustive duplicate-grouped Pawpularity reaching 17.38 unseen RMSE.",
     },
     {
-        "id": "07_impact_ds",
-        "text": "On Impact and Judges, every number comes from strictly nested RescuerID-grouped validation on real PetFinder data: our 0.7884 four-family GPU teacher, distillation Pareto frontier, and exhaustive duplicate-grouped Pawpularity reaching 17.38 unseen RMSE.",
+        "id": "07_malaysia_cost",
+        "text": "Five Malaysia findings guide triage: six-plus photos cut cat long-stay risk from 67 to 16 percent, while 84 percent of listings cluster in Klang Valley. Even at 100,000 monthly users, hosting stays zero dollars.",
     },
     {
-        "id": "08_impact_my_cost",
-        "text": "Five Malaysia discoveries guide the product: adding six photos drops long-stay cat risk from sixty-seven to sixteen percent, while eighty-four percent of listings cluster in Klang Valley. Even at one hundred thousand users, VetDana hosting stays zero dollars.",
-    },
-    {
-        "id": "09_mobile_outro",
-        "text": "Built mobile-first, open-sourced under Apache 2.0, and verified end-to-end with automated browser tests and a reproducible public Kaggle notebook. VetDana: an invoice as legible as a price-tag, at a price indistinguishable from free.",
+        "id": "08_outro",
+        "text": "Fake-proof bills, one-line listing plugin, anti-scam WhatsApp sharing. VetDana: an invoice as legible as a price-tag, open-sourced under Apache 2.0 by mcanase92.",
     },
 ]
 
@@ -266,12 +266,12 @@ def main() -> None:
 
     print(f"1. Synthesizing studio English narration via Microsoft Neural TTS ({VOICE})...", flush=True)
     meta = synth_all_audio(audio_dir)
-    # Optional gentle speed normalization if raw narration > 165s so final MP4 is strictly <= 3:00 (target ~2:42)!
-    raw_total = sum(m["duration"] + 0.50 for m in meta)
+    # Optional gentle speed normalization if raw narration > 166s so final MP4 is strictly <= 3:00 (target ~2:47)!
+    raw_total = sum(m["duration"] + 0.55 for m in meta)
     tempo = 1.0
-    if raw_total > 166.0:
-        tempo = min(1.18, raw_total / 162.0)
-        print(f"  Applying clean atempo={tempo:.3f} so total stays strictly <= 3:00 (target ~2:42)...", flush=True)
+    if raw_total > 168.0:
+        tempo = max(1.01, (raw_total - 9 * 0.55) / (162.0 - 9 * 0.55))
+        print(f"  Applying clean atempo={tempo:.3f} so total stays strictly <= 3:00 (target ~2:47)...", flush=True)
         for m in meta:
             sped = audio_dir / f"{m['id']}_sped.wav"
             subprocess.run(
@@ -288,46 +288,95 @@ def main() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
 
-        # Scene 00: Intro title card
+        # Scene 00: Intro title card (v2.4 fake-proof + 1-line plugin hook)
         def sc00(page, t0, dur):
             page.set_content(
                 render_title_card_html(
-                    "VetDana",
-                    "Transparent vet-bill crowdfunding for Malaysian rescues — powered by 302 KB in-browser AI.",
-                    ["0% Platform Fee", "$0/MAU In-Browser AI", "Exact Lundberg TreeSHAP", "EN · BM · 中文"],
+                    "Fake-Proof Vet Bills + a 1-Line Listing Plugin",
+                    "VetDana v2.4: transparent Malaysian vet-bill crowdfunding — powered by 302.1 KB verified in-browser AI.",
+                    ["SHA-256 Invoice Seals", "1-Line <vetdana-invoice-card> Plugin", "Anti-Scam Share Cards", "$0/MAU · EN · BM · 中文"],
                     "SIMULATED DEMO · Apache-2.0 Open Source · 1080p30 · mcanase92",
                 )
             )
         clip_files.append(record_scene_clip(browser, meta[0]["id"], meta[0]["duration"] + 0.55, clip_dir, sc00))
 
-        # Scene 01: Campaigns Hero + EN -> BM -> ZH -> EN
+        # Scene 01: Anti-scam hook (first 25 s): catalog duplicate shield -> RM 2500 outlier invoice + SHA-256
         def sc01(page, t0, dur):
             open_app(page)
-            page.wait_for_timeout(1200)
-            smooth_click(page, page.locator(".lang-switch button", has_text="BM"), 1.3)
-            smooth_click(page, page.locator(".lang-switch button", has_text="中文"), 1.3)
-            smooth_click(page, page.locator(".lang-switch button", has_text="EN"), 0.8)
-            smooth_scroll(page, 260, steps=12, ms_per_step=45)
+            smooth_click(page, page.locator("nav.tabs button").nth(1), 0.7)
+            dup = page.locator("button", has_text="Simulate catalog duplicate photo")
+            smooth_click(page, dup, 1.8)
+            unseen = page.locator("button", has_text="Try an unseen animal")
+            smooth_click(page, unseen, 0.8)
+            smooth_scroll(page, 720, steps=16, ms_per_step=40)
+            num_inputs = page.locator("input[type='number']")
+            if num_inputs.count() > 0:
+                last_inp = num_inputs.last
+                smooth_click(page, last_inp, 0.3)
+                last_inp.fill("2500")
+                page.wait_for_timeout(1400)
+                smooth_scroll(page, 220, steps=10, ms_per_step=40)
         clip_files.append(record_scene_clip(browser, meta[1]["id"], meta[1]["duration"] + 0.55, clip_dir, sc01))
 
-        # Scene 02: Live Intake -> Try unseen -> Analyze in my browser ($0) -> Vista Humana
+        # Scene 02: 1-line plugin host demo: /widget-demo.html EN -> BM -> 中文, animal swap, TreeSHAP details
         def sc02(page, t0, dur):
-            open_app(page)
-            smooth_click(page, page.locator("nav.tabs button").nth(1), 0.7)
-            smooth_click(page, page.locator("button", has_text="Try an unseen animal"), 0.8)
-            smooth_click(page, page.locator("button", has_text="Analyze in my browser"), 1.2)
-            smooth_scroll(page, 180, steps=10, ms_per_step=40)
+            page.goto(APP_URL + "widget-demo.html", wait_until="networkidle")
+            page.evaluate(CURSOR_JS)
+            page.wait_for_timeout(1200)
+            smooth_click(page, page.locator("[data-lang='bm']").first, 1.0)
+            smooth_click(page, page.locator("[data-lang='zh']").first, 1.2)
+            smooth_click(page, page.locator("[data-lang='en']").first, 0.7)
+            sel = page.locator("#demo-campaign-select")
+            sel.select_option(index=1)
+            page.wait_for_timeout(1300)
+            smooth_scroll(page, 320, steps=12, ms_per_step=45)
+            tree = page.locator("[data-testid=widget-treeshap] summary")
+            if tree.count() > 0:
+                smooth_click(page, tree.first, 1.4)
+            smooth_scroll(page, 240, steps=10, ms_per_step=45)
         clip_files.append(record_scene_clip(browser, meta[2]["id"], meta[2]["duration"] + 0.55, clip_dir, sc02))
 
-        # Scene 03: Live What-If Planner + Photo Quality Diagnostics
+        # Scene 03: Cat campaign deep link -> trilingual -> share card canvas -> tranche auto-stop -> checkout
         def sc03(page, t0, dur):
+            page.goto(APP_URL + "?campaign=DEMO-CAMP-001", wait_until="networkidle")
+            page.evaluate(CURSOR_JS)
+            page.wait_for_timeout(1200)
+            smooth_click(page, page.locator(".lang-switch button", has_text="BM"), 1.1)
+            smooth_click(page, page.locator(".lang-switch button", has_text="中文"), 1.1)
+            smooth_click(page, page.locator(".lang-switch button", has_text="EN"), 0.7)
+            share_sha = page.locator("[data-testid=share-card-sha256]").first
+            share_sha.scroll_into_view_if_needed()
+            page.wait_for_timeout(900)
+            smooth_scroll(page, 260, steps=10, ms_per_step=40)
+            page.locator("[data-testid=monthly-tranche-toggle]").check()
+            page.wait_for_timeout(900)
+            smooth_scroll(page, 180, steps=8, ms_per_step=40)
+            cont_btn = page.get_by_role("button", name="Continue to payment").first
+            cont_btn.click()
+            page.wait_for_timeout(700)
+            email_inp = page.locator("input[type='email']").first
+            if email_inp.count() > 0:
+                email_inp.fill("demo-donor@example.com")
+                page.wait_for_timeout(300)
+            page.get_by_role("button", name="Continue to payment").first.click()
+            page.wait_for_timeout(800)
+            # Pause on Step 3 showing DuitNow QR RM 0.00 vs FPX RM 0.39 vs Stripe MY RM 1.75!
+            smooth_scroll(page, 180, steps=8, ms_per_step=40)
+            page.wait_for_timeout(1500)
+            pay_btn = page.locator("button", has_text="simulated").first
+            smooth_click(page, pay_btn, 2.4)
+            page.wait_for_timeout(1400)
+        clip_files.append(record_scene_clip(browser, meta[3]["id"], meta[3]["duration"] + 0.55, clip_dir, sc03))
+
+        # Scene 04: Live Intake unseen animal -> Human View -> What-If Planner -> Canvas-12 diagnostics
+        def sc04(page, t0, dur):
             open_app(page)
             page.locator("nav.tabs button").nth(1).click()
             page.wait_for_timeout(300)
             page.locator("button", has_text="Try an unseen animal").click()
             page.wait_for_timeout(400)
             page.locator("button", has_text="Analyze in my browser").click()
-            page.wait_for_timeout(600)
+            page.wait_for_timeout(700)
             page.evaluate(CURSOR_JS)
             smooth_scroll(page, 260, steps=10, ms_per_step=35)
             toggles = page.locator("label, button").filter(has_text="Add 4+ photos")
@@ -337,10 +386,10 @@ def main() -> None:
             if toggles2.count() > 0:
                 smooth_click(page, toggles2.first, 1.2)
             smooth_scroll(page, 260, steps=12, ms_per_step=40)
-        clip_files.append(record_scene_clip(browser, meta[3]["id"], meta[3]["duration"] + 0.55, clip_dir, sc03))
+        clip_files.append(record_scene_clip(browser, meta[4]["id"], meta[4]["duration"] + 0.55, clip_dir, sc04))
 
-        # Scene 04: Technical Inspector (exact Lundberg TreeSHAP + 302.1 KB + REAL_PETFINDER_TRAINED)
-        def sc04(page, t0, dur):
+        # Scene 05: Technical Inspector (exact Lundberg TreeSHAP + 302.1 KB + REAL_PETFINDER_TRAINED)
+        def sc05(page, t0, dur):
             open_app(page)
             page.locator("nav.tabs button").nth(1).click()
             page.wait_for_timeout(300)
@@ -352,61 +401,19 @@ def main() -> None:
             insp = page.locator("summary", has_text="Technical inspector")
             smooth_click(page, insp, 0.9)
             smooth_scroll(page, 380, steps=14, ms_per_step=45)
-        clip_files.append(record_scene_clip(browser, meta[4]["id"], meta[4]["duration"] + 0.55, clip_dir, sc04))
-
-        # Scene 05: Catalog duplicate-photo check + Full-width Invoice Verifier SHA-256
-        def sc05(page, t0, dur):
-            open_app(page)
-            page.locator("nav.tabs button").nth(1).click()
-            page.wait_for_timeout(350)
-            page.evaluate(CURSOR_JS)
-            dup = page.locator("button", has_text="Simulate catalog duplicate photo")
-            smooth_click(page, dup, 1.6)
-            unseen = page.locator("button", has_text="Try an unseen animal")
-            smooth_click(page, unseen, 0.9)
-            smooth_scroll(page, 720, steps=16, ms_per_step=40)
-            # Trigger an outlier amount on InvoiceVerifier to show live warning + SHA-256
-            num_inputs = page.locator("input[type='number']")
-            if num_inputs.count() > 0:
-                last_inp = num_inputs.last
-                smooth_click(page, last_inp, 0.3)
-                last_inp.fill("2500")
-                page.wait_for_timeout(1200)
         clip_files.append(record_scene_clip(browser, meta[5]["id"], meta[5]["duration"] + 0.55, clip_dir, sc05))
 
-        # Scene 06: Campaign Detail & Transparent Checkout (DuitNow vs FPX vs Stripe MY -> Receipt!)
+        # Scene 06: Impact & Judges -> Data Science & Distillation (Pareto SVG + Tournament)
         def sc06(page, t0, dur):
-            open_app(page)
-            smooth_scroll(page, 360, steps=8, ms_per_step=30)
-            btn_bill = page.locator("article.card button.btn--primary, .grid .card button.btn--primary").first
-            smooth_click(page, btn_bill, 0.9)
-            btn_spon = page.locator("button.btn--go").first
-            smooth_click(page, btn_spon, 0.7)
-            email_inp = page.locator("input[type='email']").first
-            if email_inp.count() > 0:
-                email_inp.fill("demo-donor@example.com")
-                page.wait_for_timeout(250)
-            btn_cont = page.locator("button.btn--go, button.btn--primary").last
-            smooth_click(page, btn_cont, 2.2)
-            # Pause on Step 3 showing DuitNow QR 0% vs FPX RM 0.39 vs Stripe MY 3% + RM 1.00!
-            smooth_scroll(page, 180, steps=8, ms_per_step=40)
-            page.wait_for_timeout(1600)
-            btn_pay = page.locator("button.btn--go").first
-            if btn_pay.count() > 0:
-                smooth_click(page, btn_pay, 2.5)
-        clip_files.append(record_scene_clip(browser, meta[6]["id"], meta[6]["duration"] + 0.55, clip_dir, sc06))
-
-        # Scene 07: Impact & Judges -> Data Science & Distillation (Pareto SVG + Tournament)
-        def sc07(page, t0, dur):
             open_app(page)
             smooth_click(page, page.locator("nav.tabs button").nth(2), 1.4)
             smooth_scroll(page, 240, steps=12, ms_per_step=45)
             page.wait_for_timeout(2400)
             smooth_scroll(page, 460, steps=16, ms_per_step=45)
-        clip_files.append(record_scene_clip(browser, meta[7]["id"], meta[7]["duration"] + 0.55, clip_dir, sc07))
+        clip_files.append(record_scene_clip(browser, meta[6]["id"], meta[6]["duration"] + 0.55, clip_dir, sc06))
 
-        # Scene 08: Impact -> Malaysia Discoveries + Cost & Rails slider
-        def sc08(page, t0, dur):
+        # Scene 07: Impact -> Malaysia Discoveries + Cost & Rails slider up to 100k MAU
+        def sc07(page, t0, dur):
             open_app(page)
             page.locator("nav.tabs button").nth(2).click()
             page.wait_for_timeout(400)
@@ -425,19 +432,19 @@ def main() -> None:
                 slider.dispatch_event("input")
                 slider.dispatch_event("change")
                 page.wait_for_timeout(1600)
-        clip_files.append(record_scene_clip(browser, meta[8]["id"], meta[8]["duration"] + 0.55, clip_dir, sc08))
+        clip_files.append(record_scene_clip(browser, meta[7]["id"], meta[7]["duration"] + 0.55, clip_dir, sc07))
 
-        # Scene 09: Outro Card
-        def sc09(page, t0, dur):
+        # Scene 08: Outro Card
+        def sc08(page, t0, dur):
             page.set_content(
                 render_title_card_html(
                     "VetDana",
                     "An invoice as legible as a price-tag — at a price indistinguishable from free.",
-                    ["0.7884 GPU Super-Teacher", "302.1 KB Deployed Student (0.7465 Holdout / 0.7230 CV)", "Exact TreeSHAP · 0.50 ms · $0/MAU", "Apache-2.0 · Reproducible Kaggle Notebook"],
+                    ["0.7884 GPU Super-Teacher", "302.1 KB Deployed Student (0.7465 Holdout / 0.7230 CV)", "Fake-Proof Seals · 1-Line Plugin · Anti-Scam Cards", "Apache-2.0 · Reproducible Kaggle Notebook"],
                     "PetFinder.my — AI Fur Good · 1080p30 · mcanase92",
                 )
             )
-        clip_files.append(record_scene_clip(browser, meta[9]["id"], meta[9]["duration"] + 0.55, clip_dir, sc09))
+        clip_files.append(record_scene_clip(browser, meta[8]["id"], meta[8]["duration"] + 0.55, clip_dir, sc08))
 
         browser.close()
 

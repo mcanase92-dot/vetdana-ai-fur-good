@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VetDana · 1-Line Drop-In Plugin — Simulated Host Listing Demo</title>
+  <meta name="description" content="SIMULATED HOST LISTING DEMO: one-line <vetdana-invoice-card> plugin preview on a fictional Malaysian rescue portal listing. All data, clinics and payments are fictional." />
+  <style>
+    :root { --navy: #0D3B66; --teal: #0F766E; --ink: #16324a; --muted: #55708c; --line: #dde7f0; --bg: #eef3f8; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif; min-height: 100vh; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 32px; overflow-wrap: break-word; }
+    .topbar { background: linear-gradient(90deg, var(--navy), #12497e); color: #fff; padding: 10px 16px; }
+    .topbar__inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 17px; letter-spacing: 0.01em; }
+    .brand strong { color: #5eead4; }
+    .topbar__right { font-size: 11px; opacity: 0.72; }
+    .notice { display: block; background: #b42318; color: #fff; font-weight: 700; font-size: 12.5px; letter-spacing: 0.02em; padding: 9px 12px; border-radius: 10px; margin: 14px 0 12px; text-align: center; }
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .toolbar__field { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    select { font: inherit; font-size: 13px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); max-width: 100%; }
+    .lang { border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; padding: 7px 11px; border-radius: 9px; cursor: pointer; }
+    .lang.is-active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .snippet { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; background: #071e36; border-radius: 14px; padding: 12px 14px; }
+    .snippet__label { color: #9ad9ff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; flex: none; padding-top: 3px; }
+    .snippet code { color: #b7f0dd; font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.55; word-break: break-all; flex: 1; min-width: 0; }
+    .snippet button { flex: none; }
+    .listing { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 16px; margin-top: 14px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-wrap: break-word; }
+    .photo { position: relative; }
+    .photo img { display: block; width: 100%; height: auto; }
+    .stamp { position: absolute; top: 10px; right: 10px; background: rgba(11, 42, 74, 0.88); color: #fdf6e3; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .listing__body { padding: 16px 18px 20px; }
+    h1 { font-size: 21px; margin: 2px 0 10px; line-height: 1.25; }
+    .meta { color: var(--muted); font-size: 12.5px; margin: 6px 0 0; }
+    .quote { color: var(--teal); font-weight: 700; font-size: 13px; margin: 10px 0 2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .badge--verified { background: #e7f6ef; color: var(--teal); }
+    .badge--demo { background: #eef2f6; color: #475569; }
+    .listing__side { min-width: 0; display: flex; flex-direction: column; }
+    .listing__side .note { color: var(--muted); font-size: 10.5px; margin: 8px 2px 0; text-align: center; }
+    h2 { font-size: 15px; margin: 2px 0 10px; }
+    .toolbar h2 { margin: 0; }
+    @media (max-width: 900px) { .listing { grid-template-columns: 1fr; } .topbar__right { display: none; } }
+    @media (max-width: 520px) {
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .toolbar__field { flex-wrap: wrap; width: 100%; }
+      select { flex: 1; }
+      .snippet { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span class="brand"><strong>🐾 VetDana</strong> · 1-Line Drop-In Plugin</span>
+      <span class="topbar__right">&lt;vetdana-invoice-card&gt; · 0 dependencies · open Shadow DOM · exact TreeSHAP</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <p class="notice">SIMULATED HOST LISTING DEMO · Fictional Rescue Portal Preview (1-Line Drop-In Plugin)</p>
+
+    <div class="toolbar">
+      <h2 id="toolbar-title">Host controls</h2>
+      <label class="toolbar__field">Animal
+        <select id="demo-campaign-select" aria-label="Demo campaign"></select>
+      </label>
+      <label class="toolbar__field">Language
+        <span>
+          <button class="lang is-active" type="button" data-lang="en">EN</button>
+          <button class="lang" type="button" data-lang="bm">BM</button>
+          <button class="lang" type="button" data-lang="zh">中文</button>
+        </span>
+      </label>
+    </div>
+
+    <div class="snippet">
+      <span class="snippet__label">1-LINE&nbsp;EMBED</span>
+      <code id="embed-snippet"></code>
+      <button class="lang" id="copy-snippet" type="button">Copy</button>
+    </div>
+
+    <div class="snippet" style="margin-top:8px">
+      <span class="snippet__label">SCRIPT&nbsp;TAG</span>
+      <code id="embed-script">&lt;script src="/vetdana-widget.js" defer&gt;&lt;/script&gt;</code>
+    </div>
+
+    <main class="listing">
+      <article class="listing__main card">
+        <div class="photo">
+          <img id="listing-photo" alt="Demo rescue pet (Oxford-IIIT sample, CC BY-SA 4.0)" />
+          <span class="stamp">SIMULATED DEMO</span>
+        </div>
+        <div class="listing__body">
+          <h1 id="listing-title">…</h1>
+          <p class="meta" id="listing-meta"></p>
+          <p class="quote" id="listing-quote"></p>
+          <div class="badges">
+            <span class="badge badge--verified">Verified rescue (demo)</span>
+            <span class="badge badge--demo">Fictional clinic</span>
+          </div>
+        </div>
+      </article>
+      <aside class="listing__side">
+        <vetdana-invoice-card id="live-widget" lang="en"></vetdana-invoice-card>
+        <p class="note">Live &lt;vetdana-invoice-card&gt; — this exact card embedded with one line on any listing.</p>
+      </aside>
+    </main>
+
+    <p style="margin-top:18px">
+      <a class="lang" href="/" style="text-decoration:none; display:inline-block">← Back to VetDana App</a>
+    </p>
+  </div>
+
+  <script src="/vetdana-widget.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var params = new URLSearchParams(location.search);
+      var widget = document.getElementById("live-widget");
+      var select = document.getElementById("demo-campaign-select");
+      var snippet = document.getElementById("embed-snippet");
+      var langButtons = Array.prototype.slice.call(document.querySelectorAll("[data-lang]"));
+      var campaigns = [];
+
+      function langNow() {
+        var l = widget.getAttribute("lang") || "en";
+        return l === "bm" || l === "zh" ? l : "en";
+      }
+
+      function renderSnippet() {
+        var cid = widget.getAttribute("campaign-id") || (campaigns[0] && campaigns[0].campaign_id) || "DEMO-CAMP-001";
+        snippet.textContent =
+          '<script src="/vetdana-widget.js" defer><\/script><vetdana-invoice-card campaign-id="' +
+          cid + '" lang="' + langNow() + '"></vetdana-invoice-card>';
+      }
+
+      function renderListing() {
+        var cid = widget.getAttribute("campaign-id");
+        var c = campaigns.find(function (x) { return x.campaign_id === cid; });
+        if (!c) return;
+        document.getElementById("listing-title").textContent = c.copy.title_en;
+        document.getElementById("listing-meta").textContent =
+          c.photo.breed + " · " + c.photo.species + " · " + c.clinic.state + ", Malaysia — " + c.clinic.name;
+        document.getElementById("listing-quote").textContent = "“" + c.copy.story_en + "”";
+        var img = document.getElementById("listing-photo");
+        img.src = "/img/oxford/" + c.photo.file;
+        img.alt = c.copy.title_en + " — Oxford-IIIT sample (CC BY-SA 4.0)";
+      }
+
+      function setCampaign(cid) {
+        widget.setAttribute("campaign-id", cid);
+        renderSnippet();
+        renderListing();
+      }
+
+      Promise.all([
+        fetch("/artifacts/demo_campaigns.json").then(function (r) { return r.json(); }),
+      ]).then(function (res) {
+        campaigns = res[0].campaigns || [];
+        campaigns.forEach(function (c) {
+          var opt = document.createElement("option");
+          opt.value = c.campaign_id;
+          opt.textContent = c.campaign_id + " — " + c.copy.title_en;
+          select.appendChild(opt);
+        });
+        var wantCampaign = params.get("campaign");
+        var wantLang = params.get("lang");
+        if (wantLang === "bm" || wantLang === "zh") widget.setAttribute("lang", wantLang);
+        select.value = campaigns.some(function (c) { return c.campaign_id === wantCampaign; })
+          ? wantCampaign
+          : campaigns[0].campaign_id;
+        widget.setAttribute("campaign-id", select.value);
+        langButtons.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-lang") === langNow()); });
+        renderSnippet();
+        renderListing();
+      });
+
+      select.addEventListener("change", function () { setCampaign(select.value); });
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          langButtons.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          widget.setAttribute("lang", btn.getAttribute("data-lang"));
+          renderSnippet();
+        });
+      });
+
+      document.getElementById("copy-snippet").addEventListener("click", function () {
+        var done = function () {
+          var btn = document.getElementById("copy-snippet");
+          btn.textContent = "Copied ✓";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(snippet.textContent).then(done, done);
+        } else {
+          done();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

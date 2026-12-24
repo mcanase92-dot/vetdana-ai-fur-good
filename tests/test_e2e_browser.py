@@ -255,3 +255,147 @@ def test_mobile_no_horizontal_overflow(base_url):
         overflow = page.evaluate("document.body.scrollWidth - window.innerWidth")
         assert overflow <= 1, f"horizontal body overflow on mobile: {overflow}px"
         browser.close()
+
+
+# ---------------------------------------------------------------------------
+# v2.4 — 1-line drop-in plugin demo + deep link, and the anti-scam share card
+# with the invoice-tranche sponsor. Both run against the SAME production dist.
+# ---------------------------------------------------------------------------
+def test_embeddable_widget_demo_and_deeplink(base_url):
+    """Static /widget-demo.html host page: Shadow-DOM widget, exact 64-hex
+    SHA-256 seal, finite TreeSHAP panel, live EN/BM/中文 switch, mobile fit,
+    and the sponsor CTA deep-linking the campaign detail in the main app."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        c = _Collector(page)
+        page.goto(f"{base_url}/widget-demo.html", wait_until="networkidle")
+        page.wait_for_selector("[data-testid=widget-sha256]", timeout=15000)
+
+        def shadow_text() -> str:
+            return page.evaluate(
+                "document.querySelector('vetdana-invoice-card').shadowRoot.textContent"
+            )
+
+        sha = page.evaluate(
+            "document.querySelector('vetdana-invoice-card').shadowRoot"
+            ".querySelector('[data-testid=widget-sha256]').textContent"
+        )
+        assert re.fullmatch(r"[0-9a-f]{64}", sha), f"widget seal not a 64-hex SHA-256: {sha!r}"
+        assert page.get_attribute("vetdana-invoice-card", "data-widget-status") == "ready"
+
+        # TreeSHAP <details> exposes finite raw_logit + calibrated_prob.
+        page.locator("[data-testid=widget-treeshap]").first.click()
+        tree_txt = page.evaluate(
+            "document.querySelector('vetdana-invoice-card').shadowRoot"
+            ".querySelector('[data-testid=widget-treeshap]').textContent"
+        )
+        m_logit = re.search(r"raw_logit\s*(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)", tree_txt)
+        m_prob = re.search(r"calibrated_prob\s*(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)", tree_txt)
+        assert m_logit and m_prob, f"TreeSHAP values missing: {tree_txt[:200]!r}"
+        assert math.isfinite(float(m_logit.group(1))), "raw_logit not finite"
+        assert 0.0 <= float(m_prob.group(1)) <= 1.0, "calibrated_prob not a probability"
+        assert "SHA-256" in shadow_text()
+
+        # Live language switch EN -> BM -> 中文 (updates the widget lang attribute).
+        page.click("[data-lang=bm]")
+        page.wait_for_timeout(350)
+        assert page.get_attribute("vetdana-invoice-card", "lang") == "bm"
+        assert "SHA-256" in shadow_text()
+        page.click("[data-lang=zh]")
+        page.wait_for_timeout(350)
+        assert re.search(r"[\u4e00-\u9fff]", shadow_text()), "widget not localized to CJK"
+        page.click("[data-lang=en]")
+        page.wait_for_timeout(350)
+
+        # The CTA deep-links the main app straight into that campaign detail.
+        page.locator("[data-testid=widget-sponsor-cta]").first.click()
+        page.wait_for_load_state("networkidle")
+        assert "campaign=DEMO-CAMP-001" in page.url, f"deep link missing: {page.url!r}"
+        cont = page.get_by_role("button", name=re.compile("Continue to payment", re.I)).first
+        expect(cont).to_be_visible(timeout=15000)
+
+        assert c.console_errors == [], f"console errors: {c.console_errors}"
+        assert c.bad_responses == [], f"bad responses: {c.bad_responses}"
+        browser.close()
+
+        # Mobile 375x812: the host demo (widget included) must not overflow.
+        browser2 = p.chromium.launch()
+        page2 = browser2.new_page(viewport={"width": 375, "height": 812})
+        page2.goto(f"{base_url}/widget-demo.html", wait_until="networkidle")
+        page2.wait_for_selector("[data-testid=widget-sha256]", timeout=15000)
+        page2.wait_for_timeout(400)
+        overflow = page2.evaluate("document.body.scrollWidth - window.innerWidth")
+        assert overflow <= 1, f"widget-demo horizontal overflow on mobile: {overflow}px"
+        browser2.close()
+
+
+def test_share_invoice_card_and_tranche_sponsor(base_url):
+    """Campaign detail Step 1: anti-scam share card (64-hex seal, canvas PNG,
+    wa.me link) + monthly tranche plan with auto-stop, carried to the receipt.
+    Mobile 375x812 keeps the card inside the viewport."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        c = _Collector(page)
+        page.goto(base_url, wait_until="networkidle")
+        _nav(page, "Campaigns")
+        page.locator(".grid article .btn--primary").first.click()
+
+        sha_loc = page.locator("[data-testid=share-card-sha256]").first
+        expect(sha_loc).to_be_visible(timeout=15000)
+        sha = sha_loc.inner_text().strip()
+        assert re.fullmatch(r"[0-9a-f]{64}", sha), f"share card seal not sha256: {sha!r}"
+
+        # The canvas must contain a real drawn PNG (drawn synchronously, then
+        # re-painted when the Oxford-IIIT photo loads).
+        page.wait_for_function(
+            """() => {
+                 const cv = document.querySelector('[data-testid=share-card-canvas]');
+                 if (!cv) return false;
+                 const u = cv.toDataURL('image/png');
+                 return u && u.startsWith('data:image/png;base64,') && u.length > 2000;
+               }""",
+            timeout=15000,
+        )
+        url0 = page.evaluate("document.querySelector('[data-testid=share-card-canvas]').toDataURL('image/png')")
+        assert url0.startswith("data:image/png;base64,")
+        assert len(url0) > 2000, "share card canvas PNG suspiciously small"
+
+        wa = page.locator("[data-testid=share-whatsapp-link]").first.get_attribute("href") or ""
+        assert wa.startswith("https://wa.me/?text="), f"unexpected whatsapp href: {wa[:60]!r}"
+        tg = page.locator("[data-testid=share-telegram-link]").first.get_attribute("href") or ""
+        assert tg.startswith("https://t.me/share/url?"), f"unexpected telegram href: {tg[:60]!r}"
+
+        # Invoice-tranche sponsor: auto-stop plan appears on toggle.
+        page.locator("[data-testid=monthly-tranche-toggle]").check()
+        box = page.locator("[data-testid=tranche-plan-box]").first
+        expect(box).to_be_visible()
+        assert "RM" in box.inner_text()
+        page.locator("[data-testid=share-download-png]").first.click()
+        page.locator("[data-testid=share-copy-btn]").first.click()
+        page.wait_for_timeout(250)
+
+        # Full checkout with monthly ON: the receipt keeps the tranche plan.
+        page.get_by_role("button", name=re.compile("Continue to payment", re.I)).first.click()
+        page.get_by_role("button", name=re.compile("Continue to payment", re.I)).first.click()
+        page.get_by_role("button", name=re.compile(r"Pay .*simulated", re.I)).first.click()
+        expect(page.locator(".receipt__no").first).to_be_visible(timeout=15000)
+        body = page.inner_text("body")
+        assert "Monthly tranche" in body, "receipt missing the tranche auto-stop line"
+        assert "100%" in body, "receipt tranche line missing the auto-stop mention"
+
+        assert c.console_errors == [], f"console errors: {c.console_errors}"
+        assert c.bad_responses == [], f"bad responses: {c.bad_responses}"
+        browser.close()
+
+        # Mobile 375x812 inside CampaignDetail: share card must not overflow.
+        browser2 = p.chromium.launch()
+        page2 = browser2.new_page(viewport={"width": 375, "height": 812})
+        page2.goto(base_url, wait_until="networkidle")
+        page2.locator(".grid article .btn--primary").first.click()
+        page2.wait_for_selector("[data-testid=share-card-canvas]", timeout=15000)
+        page2.wait_for_timeout(600)
+        overflow = page2.evaluate("document.body.scrollWidth - window.innerWidth")
+        assert overflow <= 1, f"CampaignDetail share card overflow on mobile: {overflow}px"
+        browser2.close()
