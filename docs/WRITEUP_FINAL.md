@@ -1,6 +1,6 @@
 # VetDana v2 — Transparent Vet-Bill Fundraising for Malaysian Rescues, at $0/MAU
 
-**Fur Good Hackathon · mcanase92 · Apache-2.0 · [R] = real data, [S] = simulation**
+**mcanase92 · Apache-2.0 · [R] = real, [S] = simulation · App: https://vetdana.pages.dev/ · Plugin: https://vetdana.pages.dev/widget-demo · Video: https://youtu.be/jQQtN7QvDg0 · Repo: https://github.com/mcanase92-dot/vetdana-ai-fur-good**
 
 ## 1 · The Problem & Money Flow (Impact)
 
@@ -133,8 +133,8 @@ RM 1.75.
 
 ## 7 · UX, Live Demo & Honest Limitations
 
-Audited on desktop and 375×812 (zero overflow); ~2:45 1080p30 demo video
-(`VetDana_FurGood_Demo_v2.mp4`, nine-scene v2.4 script). Dated 2026 rail fees
+Audited on desktop and 375×812 (zero overflow); 2:43 1080p30 video
+(`VetDana_FurGood_Demo_v2.mp4`). Dated 2026 rail fees
 show at checkout and Cost
 & Rails. Scores are dual-layer: Vista Humana (semaphore, "±N of 100 similar
 animals wait >100 days", actionable advice) and Technical Inspector (calibrated

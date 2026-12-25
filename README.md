@@ -2,6 +2,8 @@
 
 **Author:** `mcanase92` (`mcanase92-dot`) · **Code:** Apache-2.0 · **Docs:** CC BY 4.0 · **Kaggle:** *"PetFinder.my — AI Fur Good"*
 
+**Live Web App (`$0/MAU`):** https://vetdana.pages.dev/ · **1-Line Plugin Demo:** https://vetdana.pages.dev/widget-demo · **Demo Video (1080p30, 2:43):** https://youtu.be/jQQtN7QvDg0 · **GitHub:** https://github.com/mcanase92-dot/vetdana-ai-fur-good
+
 > **SIMULATED DEMO:** All donation flows, clinics (`Demo Clinic (Fictional)`), invoices, and payment checkouts in the live web app are simulated for demonstration. No real money moves and no personal donor data is processed. Demo fields (including the optional receipt email) are handled locally in your browser — never transmitted, stored, or sent to any external server. Zero requests are ever made to `petfinder.my`.
 
 ---
